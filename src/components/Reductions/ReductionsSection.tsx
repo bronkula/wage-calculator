@@ -121,7 +121,7 @@ const ReductionsSection: React.FC<ReductionsSectionProps> = ({
     const posttaxSummary = getReductionSummary(posttaxReductions);
 
     return (
-        <div className="reductions-section-root">
+        <div className="reductions">
             {/* CSS Grid summary for reductions */}
             <div className="grid">
                 <div className="header">Type</div>
@@ -207,7 +207,7 @@ const ReductionsSection: React.FC<ReductionsSectionProps> = ({
             </div>
 
             {/* Popover for editing reductions (native HTML popover API) */}
-            <div id="reductions-popover" popover="manual" className="popover">
+            <div id="reductions-popover" popover="auto" className="popover">
                 <button
                     onClick={() =>
                         (

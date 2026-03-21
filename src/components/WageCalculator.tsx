@@ -8,7 +8,7 @@ import {
     WageCalculatorProvider,
     useWageCalculator,
 } from "../context/WageCalculatorContext";
-import ReductionsSection from "./ReductionsSection";
+import ReductionsSection from "./Reductions/ReductionsSection";
 
 const WageCalculatorInner: React.FC = () => {
     const {
