@@ -1,56 +1,47 @@
 import WageRow from "./WageRow";
-import React, { useState } from "react";
+import React from "react";
 import "./WageCalculator.css";
 import TypeRadioGroup from "./TypeRadioGroup";
 import ScheduleInputRow from "./ScheduleInputRow";
-import {
-    defaultType,
-    defaultMainAmount,
-    defaultWages,
-    DEFAULT_HOURS_PER_DAY,
-    DEFAULT_DAYS_PER_WEEK,
-    DEFAULT_WEEKS_PER_YEAR,
-} from "../data/wageData";
 import { calculateWages, toMoney } from "../utils/wageUtils";
+import {
+    WageCalculatorProvider,
+    useWageCalculator,
+} from "./WageCalculatorContext";
 
-const WageCalculator: React.FC = () => {
-    const [type, setType] = useState(defaultType);
-    const [mainAmount, setMainAmount] = useState(defaultMainAmount);
-    const [hoursPerDay, setHoursPerDay] = useState(DEFAULT_HOURS_PER_DAY);
-    const [daysPerWeek, setDaysPerWeek] = useState(DEFAULT_DAYS_PER_WEEK);
-    const [weeksPerYear, setWeeksPerYear] = useState(DEFAULT_WEEKS_PER_YEAR);
-    const [wages, setWages] = useState(defaultWages);
-    // Reductions state: now supports type (pretax/posttax), mode (percent/fixed), and value
-    type Reduction = {
-        label: string;
-        value: number;
-        mode: "percent" | "fixed";
-        type: "pretax" | "posttax";
-    };
-    const [reductions, setReductions] = useState<Reduction[]>([
-        { label: "Federal Tax", value: 20, mode: "percent", type: "pretax" },
-        { label: "401k", value: 100, mode: "fixed", type: "pretax" },
-        { label: "Insurance", value: 50, mode: "fixed", type: "posttax" },
-    ]);
-    const [customReductionLabel, setCustomReductionLabel] = useState("");
-    const [customReductionValue, setCustomReductionValue] = useState("");
-    const [customReductionMode, setCustomReductionMode] = useState<
+const WageCalculatorInner: React.FC = () => {
+    const {
+        type,
+        setType,
+        mainAmount,
+        setMainAmount,
+        hoursPerDay,
+        setHoursPerDay,
+        daysPerWeek,
+        setDaysPerWeek,
+        weeksPerYear,
+        setWeeksPerYear,
+        wages,
+        reductions,
+        setReductions,
+    } = useWageCalculator();
+    const [customReductionLabel, setCustomReductionLabel] = React.useState("");
+    const [customReductionValue, setCustomReductionValue] = React.useState("");
+    const [customReductionMode, setCustomReductionMode] = React.useState<
         "percent" | "fixed"
     >("percent");
-    const [customReductionType, setCustomReductionType] = useState<
+    const [customReductionType, setCustomReductionType] = React.useState<
         "pretax" | "posttax"
     >("pretax");
 
     React.useEffect(() => {
         if (type !== "input") {
-            setWages(
-                calculateWages(
-                    mainAmount,
-                    type,
-                    hoursPerDay,
-                    daysPerWeek,
-                    weeksPerYear,
-                ),
+            calculateWages(
+                mainAmount,
+                type,
+                hoursPerDay,
+                daysPerWeek,
+                weeksPerYear,
             );
         }
     }, [mainAmount, type, hoursPerDay, daysPerWeek, weeksPerYear]);
@@ -60,7 +51,7 @@ const WageCalculator: React.FC = () => {
     const posttaxReductions = reductions.filter((r) => r.type === "posttax");
 
     // Helper to apply reductions to a wage value
-    function applyReductions(base: number, reductionsArr: Reduction[]) {
+    function applyReductions(base: number, reductionsArr: typeof reductions) {
         let value = base;
         // Apply percent reductions first, then fixed
         reductionsArr.forEach((r) => {
@@ -89,7 +80,7 @@ const WageCalculator: React.FC = () => {
     );
 
     // Calculate total reduction summary for display
-    function getReductionSummary(reductionsArr: Reduction[]) {
+    function getReductionSummary(reductionsArr: typeof reductions) {
         const percent = reductionsArr
             .filter((r) => r.mode === "percent")
             .reduce((sum, r) => sum + r.value, 0);
@@ -141,8 +132,6 @@ const WageCalculator: React.FC = () => {
         setCustomReductionMode("percent");
         setCustomReductionType("pretax");
     };
-
-    // (Removed duplicate/legacy reduction handlers)
 
     const handleMainAmountChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         setMainAmount(Number(e.target.value));
@@ -454,5 +443,11 @@ const WageCalculator: React.FC = () => {
         </div>
     );
 };
+
+const WageCalculator: React.FC = () => (
+    <WageCalculatorProvider>
+        <WageCalculatorInner />
+    </WageCalculatorProvider>
+);
 
 export default WageCalculator;
