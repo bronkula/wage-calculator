@@ -1,9 +1,12 @@
 // ...existing code...
+
 import React from "react";
 import { toMoney, getNetPerPaycheck } from "../../utils/wageUtils";
 import "./ReductionsSection.css";
+import { EditableReductionRow } from "./ReductionRow";
+import ReductionForm from "./ReductionForm";
 
-type Reduction = {
+export type Reduction = {
     label: string;
     value: number;
     mode: "percent" | "fixed";
@@ -24,16 +27,14 @@ const ReductionsSection: React.FC<ReductionsSectionProps> = ({
     setReductions,
 }) => {
     const { paySchedule, setPaySchedule } = useWageCalculator();
-    // No modal state needed with popover API
-    // Local state for new reduction form (inside modal)
-    const [customReductionLabel, setCustomReductionLabel] = React.useState("");
-    const [customReductionValue, setCustomReductionValue] = React.useState("");
-    const [customReductionMode, setCustomReductionMode] = React.useState<
-        "percent" | "fixed"
-    >("percent");
-    const [customReductionType, setCustomReductionType] = React.useState<
-        "pretax" | "tax" | "posttax"
-    >("pretax");
+
+    // Single state object for form
+    const [customReductionForm, setCustomReductionForm] = React.useState({
+        label: "",
+        value: "",
+        mode: "percent" as "percent" | "fixed",
+        type: "pretax" as "pretax" | "tax" | "posttax",
+    });
 
     // Handlers for editing reductions in modal
     const handleReductionChange = (
@@ -59,21 +60,23 @@ const ReductionsSection: React.FC<ReductionsSectionProps> = ({
 
     const handleAddReduction = (e: React.FormEvent) => {
         e.preventDefault();
-        if (!customReductionLabel.trim() || isNaN(Number(customReductionValue)))
-            return;
+        const { label, value, mode, type } = customReductionForm;
+        if (!label.trim() || isNaN(Number(value))) return;
         setReductions((prev) => [
             ...prev,
             {
-                label: customReductionLabel.trim(),
-                value: Number(customReductionValue),
-                mode: customReductionMode,
-                type: customReductionType,
+                label: label.trim(),
+                value: Number(value),
+                mode,
+                type,
             },
         ]);
-        setCustomReductionLabel("");
-        setCustomReductionValue("");
-        setCustomReductionMode("percent");
-        setCustomReductionType("pretax");
+        setCustomReductionForm({
+            label: "",
+            value: "",
+            mode: "percent",
+            type: "pretax",
+        });
     };
 
     // Split reductions by type
@@ -249,114 +252,24 @@ const ReductionsSection: React.FC<ReductionsSectionProps> = ({
                     ×
                 </button>
                 <h3>Edit Reductions</h3>
-                <form onSubmit={handleAddReduction} className="edit-list">
-                    <input
-                        type="text"
-                        placeholder="Label (e.g. 401k)"
-                        value={customReductionLabel}
-                        onChange={(e) =>
-                            setCustomReductionLabel(e.target.value)
-                        }
-                    />
-                    <input
-                        type="number"
-                        placeholder="Value"
-                        min="0"
-                        value={customReductionValue}
-                        onChange={(e) =>
-                            setCustomReductionValue(e.target.value)
-                        }
-                    />
-                    <select
-                        value={customReductionMode}
-                        onChange={(e) =>
-                            setCustomReductionMode(
-                                e.target.value as "percent" | "fixed",
-                            )
-                        }
-                    >
-                        <option value="percent">%</option>
-                        <option value="fixed">$</option>
-                    </select>
-                    <select
-                        value={customReductionType}
-                        onChange={(e) =>
-                            setCustomReductionType(
-                                e.target.value as "pretax" | "tax" | "posttax",
-                            )
-                        }
-                    >
-                        <option value="pretax">Pre-tax</option>
-                        <option value="tax">Tax</option>
-                        <option value="posttax">Post-tax</option>
-                    </select>
-                    <button type="submit">+</button>
-                </form>
+                <ReductionForm
+                    form={customReductionForm}
+                    setForm={setCustomReductionForm}
+                    onAdd={handleAddReduction}
+                />
                 {/* Editable list of reductions */}
                 <div className="edit-list">
                     {reductions.length === 0 && (
                         <div className="none">No reductions added.</div>
                     )}
                     {reductions.map((r, idx) => (
-                        <>
-                            <input
-                                type="text"
-                                value={r.label}
-                                onChange={(e) =>
-                                    handleReductionChange(
-                                        idx,
-                                        "label",
-                                        e.target.value,
-                                    )
-                                }
-                            />
-                            <input
-                                type="number"
-                                min="0"
-                                value={r.value}
-                                onChange={(e) =>
-                                    handleReductionChange(
-                                        idx,
-                                        "value",
-                                        e.target.value,
-                                    )
-                                }
-                            />
-                            <select
-                                value={r.mode}
-                                onChange={(e) =>
-                                    handleReductionChange(
-                                        idx,
-                                        "mode",
-                                        e.target.value,
-                                    )
-                                }
-                            >
-                                <option value="percent">%</option>
-                                <option value="fixed">$</option>
-                            </select>
-                            <select
-                                value={r.type}
-                                onChange={(e) =>
-                                    handleReductionChange(
-                                        idx,
-                                        "type",
-                                        e.target.value,
-                                    )
-                                }
-                            >
-                                <option value="pretax">Pre-tax</option>
-                                <option value="tax">Tax</option>
-                                <option value="posttax">Post-tax</option>
-                            </select>
-                            <button
-                                type="button"
-                                onClick={() => handleRemoveReduction(idx)}
-                                className="edit-remove"
-                            >
-                                &times;
-                            </button>
-                        </>
+                        <EditableReductionRow
+                            key={idx}
+                            reduction={r}
+                            idx={idx}
+                            onChange={handleReductionChange}
+                            onRemove={handleRemoveReduction}
+                        />
                     ))}
                 </div>
             </div>
