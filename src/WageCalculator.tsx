@@ -94,7 +94,11 @@ const WageCalculator: React.FC = () => {
 
     // Money formatter
     const money = (n: number) =>
-        n.toLocaleString(undefined, { style: 'currency', currency: 'USD', maximumFractionDigits: 2 });
+        n.toLocaleString(undefined, {
+            style: "currency",
+            currency: "USD",
+            maximumFractionDigits: 2,
+        });
 
     return (
         <div className="wage-calculator">
@@ -124,50 +128,70 @@ const WageCalculator: React.FC = () => {
                     <label>Hourly:</label>
                     <input
                         type="text"
-                        value={type === "input" ? money(wages.hourly) : money(wages.hourly)}
+                        value={
+                            type === "input"
+                                ? money(wages.hourly)
+                                : money(wages.hourly)
+                        }
                         readOnly
                         className="money-output"
-                        style={{ textAlign: 'right' }}
+                        style={{ textAlign: "right" }}
                     />
                 </div>
                 <div className="wage-calculator__row">
                     <label>Daily:</label>
                     <input
                         type="text"
-                        value={type === "input" ? money(wages.daily) : money(wages.daily)}
+                        value={
+                            type === "input"
+                                ? money(wages.daily)
+                                : money(wages.daily)
+                        }
                         readOnly
                         className="money-output"
-                        style={{ textAlign: 'right' }}
+                        style={{ textAlign: "right" }}
                     />
                 </div>
                 <div className="wage-calculator__row">
                     <label>Weekly:</label>
                     <input
                         type="text"
-                        value={type === "input" ? money(wages.weekly) : money(wages.weekly)}
+                        value={
+                            type === "input"
+                                ? money(wages.weekly)
+                                : money(wages.weekly)
+                        }
                         readOnly
                         className="money-output"
-                        style={{ textAlign: 'right' }}
+                        style={{ textAlign: "right" }}
                     />
                 </div>
                 <div className="wage-calculator__row">
                     <label>Monthly:</label>
                     <input
                         type="text"
-                        value={type === "input" ? money(wages.monthly) : money(wages.monthly)}
+                        value={
+                            type === "input"
+                                ? money(wages.monthly)
+                                : money(wages.monthly)
+                        }
                         readOnly
                         className="money-output"
-                        style={{ textAlign: 'right' }}
+                        style={{ textAlign: "right" }}
                     />
                 </div>
                 <div className="wage-calculator__row">
                     <label>Yearly:</label>
                     <input
                         type="text"
-                        value={type === "input" ? money(wages.yearly) : money(wages.yearly)}
+                        value={
+                            type === "input"
+                                ? money(wages.yearly)
+                                : money(wages.yearly)
+                        }
                         readOnly
                         className="money-output"
-                        style={{ textAlign: 'right' }}
+                        style={{ textAlign: "right" }}
                     />
                 </div>
             </form>
