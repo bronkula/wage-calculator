@@ -1,66 +1,68 @@
-/* ReductionsSection.css */
+.reductions-section-root {
+    /* All reductions section styles are nested here for namespacing */
 
-.reductions-section-grid {
-    display: grid;
-    grid-template-columns: 120px 1fr 120px;
-    gap: 8px 16px;
-    align-items: start;
-    background: var(--reduction-bg, #f5f5f5);
-    border-radius: 8px;
-    padding: 12px;
-    margin-bottom: 16px;
-}
+    .grid {
+        display: grid;
+        grid-template-columns: 120px 1fr 120px;
+        gap: 8px 16px;
+        align-items: start;
+        background: var(--reduction-bg, #f5f5f5);
+        border-radius: 8px;
+        padding: 12px;
+        margin-bottom: 16px;
 
-.reductions-section-grid .header {
-    font-weight: bold;
-}
+        .header {
+            font-weight: bold;
+        }
+    }
 
-.reductions-section-none {
-    color: var(--reduction-none, #888);
-}
+    .none {
+        color: var(--reduction-none, #888);
+    }
 
-.reductions-section-popover {
-    min-width: 340px;
-    max-width: 420px;
-    border-radius: 8px;
-    box-shadow: 0 2px 16px rgba(0, 0, 0, 0.15);
-    padding: 24px;
-    background: var(--reduction-popover-bg, #fff);
-    position: relative;
-}
+    .popover {
+        min-width: 340px;
+        max-width: 420px;
+        border-radius: 8px;
+        box-shadow: 0 2px 16px rgba(0, 0, 0, 0.15);
+        padding: 24px;
+        background: var(--reduction-popover-bg, #fff);
+        position: relative;
 
-.reductions-section-popover-close {
-    position: absolute;
-    top: 8px;
-    right: 8px;
-    font-size: 18px;
-    background: none;
-    border: none;
-    cursor: pointer;
-}
+        .close {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            font-size: 18px;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+    }
 
-.reductions-section-form {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    align-items: center;
-    margin-bottom: 16px;
-}
+    .form {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+        margin-bottom: 16px;
+    }
 
-.reductions-section-edit-list {
-    max-height: 220px;
-    overflow-y: auto;
-}
+    .edit-list {
+        max-height: 220px;
+        overflow-y: auto;
+    }
 
-.reductions-section-edit-row {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    margin-bottom: 6px;
-}
+    .edit-row {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin-bottom: 6px;
+    }
 
-.reductions-section-edit-remove {
-    margin-left: 4px;
+    .edit-remove {
+        margin-left: 4px;
+    }
 }
 
 :root {
