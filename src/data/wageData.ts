@@ -5,7 +5,7 @@ export const wageTypes = [
     { label: "Per Day", value: "day" },
     { label: "Per Week", value: "week" },
     { label: "Per Month", value: "month" },
-    { label: "Input", value: "input" },
+    { label: "Per Year", value: "year" },
 ];
 
 export const defaultType = "hour";

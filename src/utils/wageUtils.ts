@@ -40,8 +40,12 @@ export function calculateWages(amount: number, type: string) {
             hourly = daily / HOURS_PER_DAY;
             yearly = monthly * MONTHS_PER_YEAR;
             break;
-        case "input":
-            // handled separately
+        case "year":
+            yearly = amount;
+            weekly = yearly / WEEKS_PER_YEAR;
+            monthly = yearly / MONTHS_PER_YEAR;
+            daily = weekly / DAYS_PER_WEEK;
+            hourly = daily / HOURS_PER_DAY;
             break;
         default:
             break;

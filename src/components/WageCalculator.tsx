@@ -24,8 +24,8 @@ const WageCalculator: React.FC = () => {
         setMainAmount(Number(e.target.value));
     };
 
-    const handleTypeChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
-        setType(e.target.value);
+    const handleTypeChange = (value: string) => {
+        setType(value);
     };
 
     // const handleInputChange =
@@ -49,16 +49,6 @@ const WageCalculator: React.FC = () => {
         <div className="wage-calculator">
             <h2>Wage Calculator</h2>
             <form className="wage-calculator__form">
-                <div className="wage-calculator__row">
-                    <label>Type:</label>
-                    <select value={type} onChange={handleTypeChange}>
-                        {wageTypes.map((t) => (
-                            <option key={t.value} value={t.value}>
-                                {t.label}
-                            </option>
-                        ))}
-                    </select>
-                </div>
                 <div className="wage-calculator__row main-amount-row">
                     <label>Main Amount:</label>
                     <input
@@ -68,6 +58,22 @@ const WageCalculator: React.FC = () => {
                         onChange={handleMainAmountChange}
                         disabled={type === "input"}
                     />
+                </div>
+                <div className="wage-calculator__row">
+                    <label>Type:</label>
+                    <div className="type-radio-group">
+                        {wageTypes.map((t) => (
+                            <button
+                                key={t.value}
+                                type="button"
+                                className={`type-radio-btn${type === t.value ? " selected" : ""}`}
+                                title={t.label}
+                                onClick={() => handleTypeChange(t.value)}
+                            >
+                                {t.value.charAt(0).toUpperCase()}
+                            </button>
+                        ))}
+                    </div>
                 </div>
                 <WageRow label="Hourly:" value={money(wages.hourly)} />
                 <WageRow label="Daily:" value={money(wages.daily)} />
