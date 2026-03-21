@@ -1,21 +1,5 @@
-/* Color variables */
-
-:root {
-    --bg: light-dark(#fff, #181a1b);
-    --shadow: 0 2px 8px light-dark(rgba(0, 0, 0, 0.08), rgba(0, 0, 0, 0.7));
-    --border-radius: 1rem;
-    --border: 1px solid light-dark(#ccc, #333a40);
-    --border-main: 2px solid light-dark(#a3c9f7, #3a5a7a);
-    --row-bg: light-dark(#f8f8fa, #23272b);
-    --row-color: light-dark(#222, #e6e6e6);
-    --main-bg: light-dark(#f0f6ff, #232e3a);
-}
-
 .wage-calculator {
     padding: 2rem;
-    background: var(--bg);
-    border-radius: var(--border-radius);
-    box-shadow: var(--shadow);
     max-width: 400px;
     margin: 2rem auto;
 
@@ -25,35 +9,22 @@
         gap: 1rem;
     }
 
-    &__row {
-        display: flex;
-        align-items: center;
-        gap: 1rem;
-        label {
-            flex: 1 0 80px;
-        }
-        input,
-        select {
-            flex: 2 0 120px;
-            padding: 0.5rem;
-            border-radius: 0.5rem;
-            border: var(--border);
-        }
-        .money-output {
-            text-align: right;
-            font-variant-numeric: tabular-nums;
-            background: var(--row-bg);
-            color: var(--row-color);
-            font-size: 1.1em;
-            border: none;
-        }
-    }
-
     .main-amount-row {
         input.main-amount-input {
             font-size: 1.5em;
             background: var(--main-bg);
-            border: var(--border-main);
+            border-width: 0;
+            border-radius: 5px;
+            padding: 0.5rem 1rem;
+            text-align: right;
+            width: 100%;
         }
     }
+}
+
+.card {
+    border: var(--border);
+    border-radius: var(--border-radius);
+    background: var(--bg);
+    box-shadow: var(--shadow);
 }

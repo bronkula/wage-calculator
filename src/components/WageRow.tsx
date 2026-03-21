@@ -1,4 +1,5 @@
 import React from "react";
+import "./WageRow.css";
 
 interface WageRowProps {
     label: string;
@@ -6,15 +7,9 @@ interface WageRowProps {
 }
 
 const WageRow: React.FC<WageRowProps> = ({ label, value }) => (
-    <div className="wage-calculator__row">
+    <div className="wage-row">
         <label>{label}</label>
-        <input
-            type="text"
-            value={value}
-            readOnly
-            className="money-output"
-            style={{ textAlign: "right" }}
-        />
+        <div>{value}</div>
     </div>
 );
 

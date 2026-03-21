@@ -42,11 +42,10 @@ const WageCalculator: React.FC = () => {
         });
 
     return (
-        <div className="wage-calculator">
+        <div className="wage-calculator card">
             <h2>Wage Calculator</h2>
             <form className="wage-calculator__form">
                 <div className="wage-calculator__row main-amount-row">
-                    <label>Main Amount:</label>
                     <input
                         className="main-amount-input"
                         type="number"
