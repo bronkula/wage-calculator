@@ -1,15 +1,15 @@
 // Data and defaults for wage calculator
 
-export const wageTypes = [
-    { label: "Per Hour", value: "hour" },
-    { label: "Per Day", value: "day" },
-    { label: "Per Week", value: "week" },
-    { label: "Per Month", value: "month" },
-    { label: "Per Year", value: "year" },
-];
+export const wageTypes = {
+    hour: "Per Hour",
+    day: "Per Day",
+    week: "Per Week",
+    month: "Per Month",
+    year: "Per Year",
+};
 
 export const defaultType = "hour";
-export const defaultMainAmount = 0;
+export const defaultMainAmount = 15;
 export const defaultWages = {
     hourly: 0,
     daily: 0,

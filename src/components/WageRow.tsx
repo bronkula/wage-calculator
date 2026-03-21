@@ -1,5 +1,5 @@
 import React from "react";
-import "./WageRow.css";
+import LabelRow from "./LabelRow";
 
 interface WageRowProps {
     label: string;
@@ -7,10 +7,9 @@ interface WageRowProps {
 }
 
 const WageRow: React.FC<WageRowProps> = ({ label, value }) => (
-    <div className="row split condensed">
-        <label>{label}</label>
+    <LabelRow label={label}>
         <div>{value}</div>
-    </div>
+    </LabelRow>
 );
 
 export default WageRow;

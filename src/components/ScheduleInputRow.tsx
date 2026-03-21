@@ -1,4 +1,5 @@
 import React from "react";
+import LabelRow from "./LabelRow";
 
 interface ScheduleInputRowProps {
     id: string;
@@ -17,8 +18,7 @@ const ScheduleInputRow: React.FC<ScheduleInputRowProps> = ({
     value,
     onChange,
 }) => (
-    <div className="row split condensed">
-        <label htmlFor={id}>{label}</label>
+    <LabelRow label={label}>
         <input
             id={id}
             type="number"
@@ -27,7 +27,7 @@ const ScheduleInputRow: React.FC<ScheduleInputRowProps> = ({
             value={value}
             onChange={(e) => onChange(Number(e.target.value))}
         />
-    </div>
+    </LabelRow>
 );
 
 export default ScheduleInputRow;

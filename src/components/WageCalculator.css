@@ -1,16 +1,4 @@
 .wage-calculator {
-    .row {
-        margin-block: 1rem;
-        align-items: center;
-        display: flex;
-        &.split {
-            justify-content: space-between;
-        }
-        &.condensed {
-            margin-block: 0.5rem;
-        }
-    }
-
     .main-amount {
         input {
             font-size: 1.5em;
@@ -38,5 +26,25 @@
         margin-block: 0;
         font-size: 1.2rem;
         text-align: center;
+    }
+}
+
+.row {
+    margin-block: 1rem;
+    align-items: center;
+    display: flex;
+    &.split {
+        justify-content: space-between;
+    }
+    &.condensed {
+        margin-block: 0.5rem;
+    }
+    input {
+        width: 12ch;
+        border-width: 0;
+        border-radius: 5px;
+        padding: 0.2rem;
+        text-align: right;
+        font: inherit;
     }
 }

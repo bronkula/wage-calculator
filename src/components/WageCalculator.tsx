@@ -72,7 +72,7 @@ const WageCalculator: React.FC = () => {
                 </form>
             </div>
             {/* Work Schedule Card Section */}
-            <div className="card schedule-card">
+            <div className="card">
                 <h3>Work Schedule</h3>
                 <ScheduleInputRow
                     id="hoursPerDay"
