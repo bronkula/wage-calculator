@@ -66,6 +66,21 @@
     }
 }
 
+.net-grid {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    gap: 0.5em;
+    align-items: center;
+    margin-bottom: 1em;
+
+    .header-cell {
+        font-weight: bold;
+    }
+    .money-cell {
+        text-align: right;
+    }
+}
+
 .aligned-right {
     display: flex;
     justify-content: flex-end;

@@ -1,6 +1,5 @@
 // ...existing code...
 import React from "react";
-import WageRow from "../WageRow";
 import { toMoney, getNetPerPaycheck } from "../../utils/wageUtils";
 import "./ReductionsSection.css";
 
@@ -171,52 +170,60 @@ const ReductionsSection: React.FC<ReductionsSectionProps> = ({
             </div>
 
             {/* Pay Schedule Selection */}
-            <div style={{ margin: "1em 0" }}>
+            <div className="row split">
                 <label style={{ fontWeight: 500, marginRight: 8 }}>
                     Pay Schedule:
                 </label>
-                <label>
-                    <input
-                        type="radio"
-                        name="paySchedule"
-                        value="biweekly"
-                        checked={paySchedule === "biweekly"}
-                        onChange={() => setPaySchedule("biweekly")}
-                    />
-                    Every Two Weeks
-                </label>
-                <label style={{ marginLeft: 16 }}>
-                    <input
-                        type="radio"
-                        name="paySchedule"
-                        value="semimonthly"
-                        checked={paySchedule === "semimonthly"}
-                        onChange={() => setPaySchedule("semimonthly")}
-                    />
-                    Twice Monthly
-                </label>
+                <select
+                    value={paySchedule}
+                    onChange={(e) =>
+                        setPaySchedule(
+                            e.target.value as "biweekly" | "semimonthly",
+                        )
+                    }
+                    style={{ marginLeft: 8 }}
+                >
+                    <option value="biweekly">Every Two Weeks</option>
+                    <option value="semimonthly">Twice Monthly</option>
+                </select>
             </div>
-            <div>Net Wages After All Reductions:</div>
-            <div>
-                {/* Net Per Paycheck Calculation */}
-                {(() => {
-                    const perPaycheck = getNetPerPaycheck(
-                        netWages.yearly,
-                        paySchedule,
-                    );
-                    const label =
-                        paySchedule === "biweekly"
-                            ? "Net Per Paycheck (Every Two Weeks)"
-                            : "Net Per Paycheck (Twice Monthly)";
-                    return (
-                        <WageRow label={label} value={toMoney(perPaycheck)} />
-                    );
-                })()}
-                <WageRow
-                    label="Net Monthly"
-                    value={toMoney(netWages.monthly)}
-                />
-                <WageRow label="Net Yearly" value={toMoney(netWages.yearly)} />
+            <div style={{ marginTop: "1em" }}>
+                <div className="net-grid">
+                    <div className="header-cell">Period</div>
+                    <div className="header-cell">Reduction</div>
+                    <div className="header-cell">Remainder</div>
+
+                    {/* Paycheck row */}
+                    <div>Paycheck</div>
+                    <div className="money-cell">
+                        {toMoney(
+                            wages.yearly /
+                                (paySchedule === "biweekly" ? 26 : 24) -
+                                getNetPerPaycheck(netWages.yearly, paySchedule),
+                        )}
+                    </div>
+                    <div className="money-cell">
+                        {toMoney(
+                            getNetPerPaycheck(netWages.yearly, paySchedule),
+                        )}
+                    </div>
+
+                    {/* Monthly row */}
+                    <div>Monthly</div>
+                    <div className="money-cell">
+                        {toMoney(wages.monthly - netWages.monthly)}
+                    </div>
+                    <div className="money-cell">
+                        {toMoney(netWages.monthly)}
+                    </div>
+
+                    {/* Yearly row */}
+                    <div>Yearly</div>
+                    <div className="money-cell">
+                        {toMoney(wages.yearly - netWages.yearly)}
+                    </div>
+                    <div className="money-cell">{toMoney(netWages.yearly)}</div>
+                </div>
             </div>
 
             {/* Popover for editing reductions (native HTML popover API) */}
