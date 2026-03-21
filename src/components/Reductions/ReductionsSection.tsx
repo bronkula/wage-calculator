@@ -1,7 +1,7 @@
 // ...existing code...
 import React from "react";
 import WageRow from "../WageRow";
-import { toMoney } from "../../utils/wageUtils";
+import { toMoney, getNetPerPaycheck } from "../../utils/wageUtils";
 import "./ReductionsSection.css";
 
 type Reduction = {
@@ -200,17 +200,14 @@ const ReductionsSection: React.FC<ReductionsSectionProps> = ({
             <div>
                 {/* Net Per Paycheck Calculation */}
                 {(() => {
-                    let perPaycheck = 0;
-                    let label = "Net Per Paycheck";
-                    if (paySchedule === "biweekly") {
-                        // 26 paychecks per year
-                        perPaycheck = netWages.yearly / 26;
-                        label = "Net Per Paycheck (Every Two Weeks)";
-                    } else if (paySchedule === "semimonthly") {
-                        // 24 paychecks per year
-                        perPaycheck = netWages.yearly / 24;
-                        label = "Net Per Paycheck (Twice Monthly)";
-                    }
+                    const perPaycheck = getNetPerPaycheck(
+                        netWages.yearly,
+                        paySchedule,
+                    );
+                    const label =
+                        paySchedule === "biweekly"
+                            ? "Net Per Paycheck (Every Two Weeks)"
+                            : "Net Per Paycheck (Twice Monthly)";
                     return (
                         <WageRow label={label} value={toMoney(perPaycheck)} />
                     );

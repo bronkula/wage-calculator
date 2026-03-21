@@ -1,3 +1,15 @@
+// Calculate net per paycheck given yearly net and pay schedule
+export function getNetPerPaycheck(
+    yearlyNet: number,
+    paySchedule: "biweekly" | "semimonthly",
+) {
+    if (paySchedule === "biweekly") {
+        return yearlyNet / 26;
+    } else if (paySchedule === "semimonthly") {
+        return yearlyNet / 24;
+    }
+    return 0;
+}
 // Utility for wage calculations
 
 const MONTHS_PER_YEAR = 12;
