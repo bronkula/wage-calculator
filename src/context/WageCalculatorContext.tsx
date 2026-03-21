@@ -13,7 +13,7 @@ export type Reduction = {
     label: string;
     value: number;
     mode: "percent" | "fixed";
-    type: "pretax" | "posttax";
+    type: "pretax" | "tax" | "posttax";
 };
 
 interface WageCalculatorContextType {
@@ -45,8 +45,9 @@ export const WageCalculatorProvider: React.FC<{
     const [daysPerWeek, setDaysPerWeek] = useState(DEFAULT_DAYS_PER_WEEK);
     const [weeksPerYear, setWeeksPerYear] = useState(DEFAULT_WEEKS_PER_YEAR);
     const [reductions, setReductions] = useState<Reduction[]>([
-        { label: "Federal Tax", value: 20, mode: "percent", type: "pretax" },
-        { label: "401k", value: 100, mode: "fixed", type: "pretax" },
+        { label: "401k", value: 250, mode: "fixed", type: "pretax" },
+        { label: "Federal Tax", value: 20, mode: "percent", type: "tax" },
+        { label: "State Tax", value: 5, mode: "percent", type: "tax" },
         { label: "Insurance", value: 50, mode: "fixed", type: "posttax" },
     ]);
 

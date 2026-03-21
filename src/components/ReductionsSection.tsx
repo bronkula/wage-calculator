@@ -6,7 +6,7 @@ type Reduction = {
     label: string;
     value: number;
     mode: "percent" | "fixed";
-    type: "pretax" | "posttax";
+    type: "pretax" | "tax" | "posttax";
 };
 
 interface ReductionsSectionProps {
@@ -27,11 +27,12 @@ const ReductionsSection: React.FC<ReductionsSectionProps> = ({
         "percent" | "fixed"
     >("percent");
     const [customReductionType, setCustomReductionType] = React.useState<
-        "pretax" | "posttax"
+        "pretax" | "tax" | "posttax"
     >("pretax");
 
     // Split reductions by type
     const pretaxReductions = reductions.filter((r) => r.type === "pretax");
+    const taxReductions = reductions.filter((r) => r.type === "tax");
     const posttaxReductions = reductions.filter((r) => r.type === "posttax");
 
     // Helper to apply reductions to a wage value
@@ -51,14 +52,12 @@ const ReductionsSection: React.FC<ReductionsSectionProps> = ({
         return value;
     }
 
-    // Calculate net wages after reductions
+    // Calculate net wages after reductions, applying taxReductions between pretax and posttax
     const netWages = Object.fromEntries(
         Object.entries(wages).map(([key, value]) => {
             const afterPretax = applyReductions(value, pretaxReductions);
-            const afterPosttax = applyReductions(
-                afterPretax,
-                posttaxReductions,
-            );
+            const afterTax = applyReductions(afterPretax, taxReductions);
+            const afterPosttax = applyReductions(afterTax, posttaxReductions);
             return [key, afterPosttax];
         }),
     );
@@ -74,6 +73,7 @@ const ReductionsSection: React.FC<ReductionsSectionProps> = ({
         return { percent, fixed };
     }
     const pretaxSummary = getReductionSummary(pretaxReductions);
+    const taxSummary = getReductionSummary(taxReductions);
     const posttaxSummary = getReductionSummary(posttaxReductions);
 
     // Handlers
@@ -118,8 +118,7 @@ const ReductionsSection: React.FC<ReductionsSectionProps> = ({
     };
 
     return (
-        <div className="card">
-            <h3>Reductions (Taxes, 401k, Insurance, etc.)</h3>
+        <>
             <form
                 onSubmit={handleAddReduction}
                 className="reduction-form"
@@ -160,16 +159,18 @@ const ReductionsSection: React.FC<ReductionsSectionProps> = ({
                     value={customReductionType}
                     onChange={(e) =>
                         setCustomReductionType(
-                            e.target.value as "pretax" | "posttax",
+                            e.target.value as "pretax" | "tax" | "posttax",
                         )
                     }
                 >
                     <option value="pretax">Pre-tax</option>
+                    <option value="tax">Tax</option>
                     <option value="posttax">Post-tax</option>
                 </select>
                 <button type="submit">Add</button>
             </form>
             <div style={{ marginTop: 12 }}>
+                {/* Pre-tax Reductions */}
                 <strong>Pre-tax Reductions</strong>
                 <ul style={{ listStyle: "none", padding: 0 }}>
                     {pretaxReductions.length === 0 && (
@@ -226,6 +227,7 @@ const ReductionsSection: React.FC<ReductionsSectionProps> = ({
                                     }
                                 >
                                     <option value="pretax">Pre-tax</option>
+                                    <option value="tax">Tax</option>
                                     <option value="posttax">Post-tax</option>
                                 </select>
                                 <button
@@ -245,6 +247,85 @@ const ReductionsSection: React.FC<ReductionsSectionProps> = ({
                     Total: {pretaxSummary.percent}% + ${pretaxSummary.fixed}
                 </div>
             </div>
+            {/* Tax Reductions */}
+            <div style={{ marginTop: 12 }}>
+                <strong>Tax Reductions</strong>
+                <ul style={{ listStyle: "none", padding: 0 }}>
+                    {taxReductions.length === 0 && (
+                        <li style={{ color: "#888" }}>None</li>
+                    )}
+                    {taxReductions.map((r) => {
+                        const globalIdx = reductions.findIndex(
+                            (rr) => rr === r,
+                        );
+                        return (
+                            <li
+                                key={globalIdx}
+                                style={{
+                                    display: "flex",
+                                    alignItems: "center",
+                                    marginBottom: 4,
+                                }}
+                            >
+                                <span style={{ flex: 1 }}>{r.label}</span>
+                                <input
+                                    type="number"
+                                    min="0"
+                                    value={r.value}
+                                    onChange={(e) =>
+                                        handleReductionChange(
+                                            globalIdx,
+                                            "value",
+                                            e.target.value,
+                                        )
+                                    }
+                                    style={{ width: 80, marginRight: 4 }}
+                                />
+                                <select
+                                    value={r.mode}
+                                    onChange={(e) =>
+                                        handleReductionChange(
+                                            globalIdx,
+                                            "mode",
+                                            e.target.value,
+                                        )
+                                    }
+                                >
+                                    <option value="percent">%</option>
+                                    <option value="fixed">$</option>
+                                </select>
+                                <select
+                                    value={r.type}
+                                    onChange={(e) =>
+                                        handleReductionChange(
+                                            globalIdx,
+                                            "type",
+                                            e.target.value,
+                                        )
+                                    }
+                                >
+                                    <option value="pretax">Pre-tax</option>
+                                    <option value="tax">Tax</option>
+                                    <option value="posttax">Post-tax</option>
+                                </select>
+                                <button
+                                    type="button"
+                                    onClick={() =>
+                                        handleRemoveReduction(globalIdx)
+                                    }
+                                    style={{ marginLeft: 8 }}
+                                >
+                                    Remove
+                                </button>
+                            </li>
+                        );
+                    })}
+                </ul>
+                <div style={{ color: "#555", fontSize: 13, marginBottom: 8 }}>
+                    Total: {taxSummary.percent}% + ${taxSummary.fixed}
+                </div>
+            </div>
+            {/* Post-tax Reductions */}
             <div style={{ marginTop: 12 }}>
                 <strong>Post-tax Reductions</strong>
                 <ul style={{ listStyle: "none", padding: 0 }}>
@@ -302,6 +383,7 @@ const ReductionsSection: React.FC<ReductionsSectionProps> = ({
                                     }
                                 >
                                     <option value="pretax">Pre-tax</option>
+                                    <option value="tax">Tax</option>
                                     <option value="posttax">Post-tax</option>
                                 </select>
                                 <button
@@ -334,7 +416,7 @@ const ReductionsSection: React.FC<ReductionsSectionProps> = ({
                 />
                 <WageRow label="Net Yearly" value={toMoney(netWages.yearly)} />
             </div>
-        </div>
+        </>
     );
 };
 
