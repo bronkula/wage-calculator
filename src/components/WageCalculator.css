@@ -1,34 +1,35 @@
 /* Type radio group styles */
-.type-radio-group {
+
+.type-radio {
     display: flex;
     gap: 0.5rem;
-}
 
-.type-radio-btn {
-    background: var(--wc-row-bg);
-    color: var(--wc-row-color);
-    border: var(--wc-border);
-    border-radius: 0.5rem;
-    padding: 0.5rem 1rem;
-    font-size: 1.1em;
-    cursor: pointer;
-    transition:
-        background 0.2s,
-        color 0.2s,
-        border 0.2s;
-    outline: none;
-}
+    &-btn {
+        background: var(--wc-row-bg);
+        color: var(--wc-row-color);
+        border: var(--wc-border);
+        border-radius: 0.5rem;
+        padding: 0.5rem 1rem;
+        font-size: 1.1em;
+        cursor: pointer;
+        transition:
+            background 0.2s,
+            color 0.2s,
+            border 0.2s;
+        outline: none;
 
-.type-radio-btn.selected {
-    background: var(--wc-main-bg);
-    border: var(--wc-border-main);
-    color: #1976d2;
-    font-weight: bold;
-}
+        &.selected {
+            background: var(--wc-main-bg);
+            border: var(--wc-border-main);
+            color: #1976d2;
+            font-weight: bold;
+        }
 
-.type-radio-btn:hover:not(.selected) {
-    background: #e3f0ff;
-    color: #1976d2;
+        &:hover:not(.selected) {
+            background: #e3f0ff;
+            color: #1976d2;
+        }
+    }
 }
 /* Color variables */
 
