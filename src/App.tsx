@@ -1,4 +1,4 @@
-import WageCalculator from "./WageCalculator";
+import WageCalculator from "./components/WageCalculator";
 import "./App.css";
 
 function App() {
