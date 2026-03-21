@@ -122,6 +122,11 @@ const ReductionsSection: React.FC<ReductionsSectionProps> = ({
 
     return (
         <div className="reductions">
+            <div className="aligned-right">
+                <button popoverTarget="reductions-popover" className="btn">
+                    Edit Reductions
+                </button>
+            </div>
             {/* CSS Grid summary for reductions */}
             <div className="grid">
                 <div className="header">Type</div>
@@ -161,9 +166,6 @@ const ReductionsSection: React.FC<ReductionsSectionProps> = ({
                     </React.Fragment>
                 ))}
             </div>
-            <button popoverTarget="reductions-popover" className="btn">
-                Edit Reductions
-            </button>
 
             <div>Net Wages After All Reductions:</div>
             <div>
@@ -191,7 +193,7 @@ const ReductionsSection: React.FC<ReductionsSectionProps> = ({
                     ×
                 </button>
                 <h3>Edit Reductions</h3>
-                <form onSubmit={handleAddReduction} className="form">
+                <form onSubmit={handleAddReduction} className="edit-list">
                     <input
                         type="text"
                         placeholder="Label (e.g. 401k)"
@@ -199,7 +201,6 @@ const ReductionsSection: React.FC<ReductionsSectionProps> = ({
                         onChange={(e) =>
                             setCustomReductionLabel(e.target.value)
                         }
-                        style={{ width: "40%" }}
                     />
                     <input
                         type="number"
@@ -209,7 +210,6 @@ const ReductionsSection: React.FC<ReductionsSectionProps> = ({
                         onChange={(e) =>
                             setCustomReductionValue(e.target.value)
                         }
-                        style={{ width: 80 }}
                     />
                     <select
                         value={customReductionMode}
@@ -234,7 +234,7 @@ const ReductionsSection: React.FC<ReductionsSectionProps> = ({
                         <option value="tax">Tax</option>
                         <option value="posttax">Post-tax</option>
                     </select>
-                    <button type="submit">Add</button>
+                    <button type="submit">+</button>
                 </form>
                 {/* Editable list of reductions */}
                 <div className="edit-list">

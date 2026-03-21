@@ -107,7 +107,7 @@ const WageCalculatorInner: React.FC = () => {
             </div>
             {/* Reductions Card Section */}
             <div className="card">
-                <h3>Reductions (Taxes, 401k, Insurance, etc.)</h3>
+                <h3>Reductions</h3>
                 <ReductionsSection
                     wages={wages}
                     reductions={reductions}

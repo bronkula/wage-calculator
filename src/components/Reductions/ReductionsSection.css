@@ -56,6 +56,7 @@
     .edit-list {
         display: grid;
         gap: 5px;
+        margin-block: 1rem;
 
         grid-template-columns: 2fr 1fr auto auto auto;
 
@@ -63,17 +64,11 @@
             width: 100%;
         }
     }
+}
 
-    .edit-row {
-        display: flex;
-        align-items: center;
-        gap: 6px;
-        margin-bottom: 6px;
-    }
-
-    .edit-remove {
-        margin-left: 4px;
-    }
+.aligned-right {
+    display: flex;
+    justify-content: flex-end;
 }
 
 :root {
