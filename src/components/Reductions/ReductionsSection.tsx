@@ -15,15 +15,16 @@ interface ReductionsSectionProps {
     wages: Record<string, number>;
     reductions: Reduction[];
     setReductions: React.Dispatch<React.SetStateAction<Reduction[]>>;
-    paySchedule: "biweekly" | "semimonthly";
 }
+
+import { useWageCalculator } from "../../context/WageCalculatorContext";
 
 const ReductionsSection: React.FC<ReductionsSectionProps> = ({
     wages,
     reductions,
     setReductions,
-    paySchedule,
 }) => {
+    const { paySchedule, setPaySchedule } = useWageCalculator();
     // No modal state needed with popover API
     // Local state for new reduction form (inside modal)
     const [customReductionLabel, setCustomReductionLabel] = React.useState("");
@@ -169,6 +170,32 @@ const ReductionsSection: React.FC<ReductionsSectionProps> = ({
                 ))}
             </div>
 
+            {/* Pay Schedule Selection */}
+            <div style={{ margin: "1em 0" }}>
+                <label style={{ fontWeight: 500, marginRight: 8 }}>
+                    Pay Schedule:
+                </label>
+                <label>
+                    <input
+                        type="radio"
+                        name="paySchedule"
+                        value="biweekly"
+                        checked={paySchedule === "biweekly"}
+                        onChange={() => setPaySchedule("biweekly")}
+                    />
+                    Every Two Weeks
+                </label>
+                <label style={{ marginLeft: 16 }}>
+                    <input
+                        type="radio"
+                        name="paySchedule"
+                        value="semimonthly"
+                        checked={paySchedule === "semimonthly"}
+                        onChange={() => setPaySchedule("semimonthly")}
+                    />
+                    Twice Monthly
+                </label>
+            </div>
             <div>Net Wages After All Reductions:</div>
             <div>
                 {/* Net Per Paycheck Calculation */}
