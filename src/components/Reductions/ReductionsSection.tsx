@@ -190,11 +190,18 @@ const ReductionsSection: React.FC<ReductionsSectionProps> = ({
             <div style={{ marginTop: "1em" }}>
                 <div className="net-grid">
                     <div className="header-cell">Period</div>
+                    <div className="header-cell">Gross</div>
                     <div className="header-cell">Reduction</div>
-                    <div className="header-cell">Remainder</div>
+                    <div className="header-cell">Net</div>
 
                     {/* Paycheck row */}
                     <div>Paycheck</div>
+                    <div className="money-cell">
+                        {toMoney(
+                            wages.yearly /
+                                (paySchedule === "biweekly" ? 26 : 24),
+                        )}
+                    </div>
                     <div className="money-cell">
                         {toMoney(
                             wages.yearly /
@@ -210,6 +217,7 @@ const ReductionsSection: React.FC<ReductionsSectionProps> = ({
 
                     {/* Monthly row */}
                     <div>Monthly</div>
+                    <div className="money-cell">{toMoney(wages.monthly)}</div>
                     <div className="money-cell">
                         {toMoney(wages.monthly - netWages.monthly)}
                     </div>
@@ -219,6 +227,7 @@ const ReductionsSection: React.FC<ReductionsSectionProps> = ({
 
                     {/* Yearly row */}
                     <div>Yearly</div>
+                    <div className="money-cell">{toMoney(wages.yearly)}</div>
                     <div className="money-cell">
                         {toMoney(wages.yearly - netWages.yearly)}
                     </div>
