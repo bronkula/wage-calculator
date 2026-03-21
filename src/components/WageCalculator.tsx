@@ -44,28 +44,27 @@ const WageCalculator: React.FC = () => {
     return (
         <div className="wage-calculator card">
             <h2>Wage Calculator</h2>
-            <form className="wage-calculator__form">
-                <div className="wage-calculator__row main-amount-row">
+            <form>
+                <div className="row main-amount">
                     <input
-                        className="main-amount-input"
                         type="number"
                         value={mainAmount}
                         onChange={handleMainAmountChange}
                         disabled={type === "input"}
                     />
                 </div>
-                <div className="wage-calculator__row">
+                <div className="row split">
                     <label>Type:</label>
                     <TypeRadioGroup
                         type={type}
                         onTypeChange={handleTypeChange}
                     />
                 </div>
-                <WageRow label="Hourly:" value={money(wages.hourly)} />
-                <WageRow label="Daily:" value={money(wages.daily)} />
-                <WageRow label="Weekly:" value={money(wages.weekly)} />
-                <WageRow label="Monthly:" value={money(wages.monthly)} />
-                <WageRow label="Yearly:" value={money(wages.yearly)} />
+                <WageRow label="Hourly" value={money(wages.hourly)} />
+                <WageRow label="Daily" value={money(wages.daily)} />
+                <WageRow label="Weekly" value={money(wages.weekly)} />
+                <WageRow label="Monthly" value={money(wages.monthly)} />
+                <WageRow label="Yearly" value={money(wages.yearly)} />
             </form>
         </div>
     );

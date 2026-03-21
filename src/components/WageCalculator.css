@@ -3,14 +3,20 @@
     max-width: 400px;
     margin: 2rem auto;
 
-    &__form {
+    .row {
+        margin-block: 1rem;
+        align-items: center;
         display: flex;
-        flex-direction: column;
-        gap: 1rem;
+        &.split {
+            justify-content: space-between;
+        }
+        &.condensed {
+            margin-block: 0.5rem;
+        }
     }
 
-    .main-amount-row {
-        input.main-amount-input {
+    .main-amount {
+        input {
             font-size: 1.5em;
             background: var(--main-bg);
             border-width: 0;

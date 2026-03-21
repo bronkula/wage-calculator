@@ -11,12 +11,12 @@ const TypeRadioGroup: React.FC<TypeRadioGroupProps> = ({
     type,
     onTypeChange,
 }) => (
-    <div className="type-radio-group">
+    <div className="wage-type">
         {wageTypes.map((t) => (
             <button
                 key={t.value}
                 type="button"
-                className={`type-radio-btn${type === t.value ? " selected" : ""}`}
+                className={`${type === t.value ? "selected" : ""}`}
                 title={t.label}
                 onClick={() => onTypeChange(t.value)}
             >

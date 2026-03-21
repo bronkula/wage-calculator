@@ -1,28 +1,23 @@
 /* Type radio group styles */
 
-.type-radio {
+.wage-type {
     display: flex;
     gap: 0.5rem;
 
-    &-btn {
+    button {
         background: var(--row-bg);
         color: var(--row-color);
         border: var(--border);
         border-radius: 0.5rem;
-        padding: 0.5rem 1rem;
-        font-size: 1.1em;
+        padding: 0.2rem 0.5rem;
+        font-size: 0.8rem;
         cursor: pointer;
-        transition:
-            background 0.2s,
-            color 0.2s,
-            border 0.2s;
         outline: none;
 
         &.selected {
             background: var(--main-bg);
             border: var(--border-main);
             color: #1976d2;
-            font-weight: bold;
         }
 
         &:hover:not(.selected) {

@@ -7,7 +7,7 @@ interface WageRowProps {
 }
 
 const WageRow: React.FC<WageRowProps> = ({ label, value }) => (
-    <div className="wage-row">
+    <div className="row split condensed">
         <label>{label}</label>
         <div>{value}</div>
     </div>
