@@ -1,12 +1,8 @@
 import WageRow from "./WageRow";
 import React, { useState } from "react";
 import "./WageCalculator.css";
-import {
-    wageTypes,
-    defaultType,
-    defaultMainAmount,
-    defaultWages,
-} from "../data/wageData";
+import TypeRadioGroup from "./TypeRadioGroup";
+import { defaultType, defaultMainAmount, defaultWages } from "../data/wageData";
 import { calculateWages } from "../utils/wageUtils";
 
 const WageCalculator: React.FC = () => {
@@ -61,19 +57,10 @@ const WageCalculator: React.FC = () => {
                 </div>
                 <div className="wage-calculator__row">
                     <label>Type:</label>
-                    <div className="type-radio-group">
-                        {wageTypes.map((t) => (
-                            <button
-                                key={t.value}
-                                type="button"
-                                className={`type-radio-btn${type === t.value ? " selected" : ""}`}
-                                title={t.label}
-                                onClick={() => handleTypeChange(t.value)}
-                            >
-                                {t.value.charAt(0).toUpperCase()}
-                            </button>
-                        ))}
-                    </div>
+                    <TypeRadioGroup
+                        type={type}
+                        onTypeChange={handleTypeChange}
+                    />
                 </div>
                 <WageRow label="Hourly:" value={money(wages.hourly)} />
                 <WageRow label="Daily:" value={money(wages.daily)} />

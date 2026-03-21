@@ -1,47 +1,14 @@
-/* Type radio group styles */
-
-.type-radio {
-    display: flex;
-    gap: 0.5rem;
-
-    &-btn {
-        background: var(--wc-row-bg);
-        color: var(--wc-row-color);
-        border: var(--wc-border);
-        border-radius: 0.5rem;
-        padding: 0.5rem 1rem;
-        font-size: 1.1em;
-        cursor: pointer;
-        transition:
-            background 0.2s,
-            color 0.2s,
-            border 0.2s;
-        outline: none;
-
-        &.selected {
-            background: var(--wc-main-bg);
-            border: var(--wc-border-main);
-            color: #1976d2;
-            font-weight: bold;
-        }
-
-        &:hover:not(.selected) {
-            background: #e3f0ff;
-            color: #1976d2;
-        }
-    }
-}
 /* Color variables */
 
 :root {
-    --wc-bg: light-dark(#fff, #181a1b);
-    --wc-shadow: 0 2px 8px light-dark(rgba(0, 0, 0, 0.08), rgba(0, 0, 0, 0.7));
-    --wc-border-radius: 1rem;
-    --wc-border: 1px solid light-dark(#ccc, #333a40);
-    --wc-border-main: 2px solid light-dark(#a3c9f7, #3a5a7a);
-    --wc-row-bg: light-dark(#f8f8fa, #23272b);
-    --wc-row-color: light-dark(#222, #e6e6e6);
-    --wc-main-bg: light-dark(#f0f6ff, #232e3a);
+    --bg: light-dark(#fff, #181a1b);
+    --shadow: 0 2px 8px light-dark(rgba(0, 0, 0, 0.08), rgba(0, 0, 0, 0.7));
+    --border-radius: 1rem;
+    --border: 1px solid light-dark(#ccc, #333a40);
+    --border-main: 2px solid light-dark(#a3c9f7, #3a5a7a);
+    --row-bg: light-dark(#f8f8fa, #23272b);
+    --row-color: light-dark(#222, #e6e6e6);
+    --main-bg: light-dark(#f0f6ff, #232e3a);
 }
 
 .wage-calculator {
@@ -85,7 +52,6 @@
     .main-amount-row {
         input.main-amount-input {
             font-size: 1.5em;
-            font-weight: bold;
             background: var(--main-bg);
             border: var(--border-main);
         }

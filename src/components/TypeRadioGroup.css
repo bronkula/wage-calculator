@@ -1,0 +1,33 @@
+/* Type radio group styles */
+
+.type-radio {
+    display: flex;
+    gap: 0.5rem;
+
+    &-btn {
+        background: var(--row-bg);
+        color: var(--row-color);
+        border: var(--border);
+        border-radius: 0.5rem;
+        padding: 0.5rem 1rem;
+        font-size: 1.1em;
+        cursor: pointer;
+        transition:
+            background 0.2s,
+            color 0.2s,
+            border 0.2s;
+        outline: none;
+
+        &.selected {
+            background: var(--main-bg);
+            border: var(--border-main);
+            color: #1976d2;
+            font-weight: bold;
+        }
+
+        &:hover:not(.selected) {
+            background: #e3f0ff;
+            color: #1976d2;
+        }
+    }
+}
