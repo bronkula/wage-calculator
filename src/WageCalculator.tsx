@@ -92,6 +92,10 @@ const WageCalculator: React.FC = () => {
             }
         };
 
+    // Money formatter
+    const money = (n: number) =>
+        n.toLocaleString(undefined, { style: 'currency', currency: 'USD', maximumFractionDigits: 2 });
+
     return (
         <div className="wage-calculator">
             <h2>Wage Calculator</h2>
@@ -106,9 +110,10 @@ const WageCalculator: React.FC = () => {
                         ))}
                     </select>
                 </div>
-                <div className="wage-calculator__row">
+                <div className="wage-calculator__row main-amount-row">
                     <label>Main Amount:</label>
                     <input
+                        className="main-amount-input"
                         type="number"
                         value={mainAmount}
                         onChange={handleMainAmountChange}
@@ -118,66 +123,51 @@ const WageCalculator: React.FC = () => {
                 <div className="wage-calculator__row">
                     <label>Hourly:</label>
                     <input
-                        type="number"
-                        value={
-                            type === "input"
-                                ? wages.hourly
-                                : wages.hourly.toFixed(2)
-                        }
-                        onChange={handleInputChange("hourly")}
-                        disabled={type !== "input"}
+                        type="text"
+                        value={type === "input" ? money(wages.hourly) : money(wages.hourly)}
+                        readOnly
+                        className="money-output"
+                        style={{ textAlign: 'right' }}
                     />
                 </div>
                 <div className="wage-calculator__row">
                     <label>Daily:</label>
                     <input
-                        type="number"
-                        value={
-                            type === "input"
-                                ? wages.daily
-                                : wages.daily.toFixed(2)
-                        }
-                        onChange={handleInputChange("daily")}
-                        disabled={type !== "input"}
+                        type="text"
+                        value={type === "input" ? money(wages.daily) : money(wages.daily)}
+                        readOnly
+                        className="money-output"
+                        style={{ textAlign: 'right' }}
                     />
                 </div>
                 <div className="wage-calculator__row">
                     <label>Weekly:</label>
                     <input
-                        type="number"
-                        value={
-                            type === "input"
-                                ? wages.weekly
-                                : wages.weekly.toFixed(2)
-                        }
-                        onChange={handleInputChange("weekly")}
-                        disabled={type !== "input"}
+                        type="text"
+                        value={type === "input" ? money(wages.weekly) : money(wages.weekly)}
+                        readOnly
+                        className="money-output"
+                        style={{ textAlign: 'right' }}
                     />
                 </div>
                 <div className="wage-calculator__row">
                     <label>Monthly:</label>
                     <input
-                        type="number"
-                        value={
-                            type === "input"
-                                ? wages.monthly
-                                : wages.monthly.toFixed(2)
-                        }
-                        onChange={handleInputChange("monthly")}
-                        disabled={type !== "input"}
+                        type="text"
+                        value={type === "input" ? money(wages.monthly) : money(wages.monthly)}
+                        readOnly
+                        className="money-output"
+                        style={{ textAlign: 'right' }}
                     />
                 </div>
                 <div className="wage-calculator__row">
                     <label>Yearly:</label>
                     <input
-                        type="number"
-                        value={
-                            type === "input"
-                                ? wages.yearly
-                                : wages.yearly.toFixed(2)
-                        }
-                        onChange={handleInputChange("yearly")}
-                        disabled={type !== "input"}
+                        type="text"
+                        value={type === "input" ? money(wages.yearly) : money(wages.yearly)}
+                        readOnly
+                        className="money-output"
+                        style={{ textAlign: 'right' }}
                     />
                 </div>
             </form>
