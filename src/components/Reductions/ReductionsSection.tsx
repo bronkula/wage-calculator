@@ -127,75 +127,46 @@ const ReductionsSection: React.FC<ReductionsSectionProps> = ({
                 <div className="header">Type</div>
                 <div className="header">Reductions</div>
                 <div className="header">Total</div>
-                {/* Pre-tax row */}
-                <div>Pre-tax</div>
-                <div>
-                    {pretaxReductions.length === 0 ? (
-                        <span className="none">None</span>
-                    ) : (
-                        pretaxReductions.map((r, i) => (
-                            <div key={i}>
-                                {r.label} (
-                                {r.mode === "percent"
-                                    ? `${r.value}%`
-                                    : `$${r.value}`}
-                                )
-                            </div>
-                        ))
-                    )}
-                </div>
-                <div>
-                    {pretaxSummary.percent}% + ${pretaxSummary.fixed}
-                </div>
-                {/* Tax row */}
-                <div>Tax</div>
-                <div>
-                    {taxReductions.length === 0 ? (
-                        <span className="none">None</span>
-                    ) : (
-                        taxReductions.map((r, i) => (
-                            <div key={i}>
-                                {r.label} (
-                                {r.mode === "percent"
-                                    ? `${r.value}%`
-                                    : `$${r.value}`}
-                                )
-                            </div>
-                        ))
-                    )}
-                </div>
-                <div>
-                    {taxSummary.percent}% + ${taxSummary.fixed}
-                </div>
-                {/* Post-tax row */}
-                <div>Post-tax</div>
-                <div>
-                    {posttaxReductions.length === 0 ? (
-                        <span className="none">None</span>
-                    ) : (
-                        posttaxReductions.map((r, i) => (
-                            <div key={i}>
-                                {r.label} (
-                                {r.mode === "percent"
-                                    ? `${r.value}%`
-                                    : `$${r.value}`}
-                                )
-                            </div>
-                        ))
-                    )}
-                </div>
-                <div>
-                    {posttaxSummary.percent}% + ${posttaxSummary.fixed}
-                </div>
+                {[
+                    {
+                        label: "Pre-tax",
+                        reductions: pretaxReductions,
+                        summary: pretaxSummary,
+                    },
+                    {
+                        label: "Tax",
+                        reductions: taxReductions,
+                        summary: taxSummary,
+                    },
+                    {
+                        label: "Post-tax",
+                        reductions: posttaxReductions,
+                        summary: posttaxSummary,
+                    },
+                ].map((row) => (
+                    <React.Fragment key={row.label}>
+                        <div>{row.label}</div>
+                        <div>
+                            {row.reductions.length === 0 ? (
+                                <span className="none">None</span>
+                            ) : (
+                                row.reductions.map((r, i) => (
+                                    <div key={i}>{r.label}</div>
+                                ))
+                            )}
+                        </div>
+                        <div>
+                            {row.summary.percent}% + ${row.summary.fixed}
+                        </div>
+                    </React.Fragment>
+                ))}
             </div>
-            <button popoverTarget="reductions-popover" className="edit-btn">
+            <button popoverTarget="reductions-popover" className="btn">
                 Edit Reductions
             </button>
 
-            <div style={{ marginTop: 12, fontWeight: "bold" }}>
-                Net Wages After All Reductions:
-            </div>
-            <div style={{ marginTop: 12 }}>
+            <div>Net Wages After All Reductions:</div>
+            <div>
                 <WageRow label="Net Hourly" value={toMoney(netWages.hourly)} />
                 <WageRow label="Net Daily" value={toMoney(netWages.daily)} />
                 <WageRow label="Net Weekly" value={toMoney(netWages.weekly)} />
@@ -271,7 +242,7 @@ const ReductionsSection: React.FC<ReductionsSectionProps> = ({
                         <div className="none">No reductions added.</div>
                     )}
                     {reductions.map((r, idx) => (
-                        <div key={idx} className="edit-row">
+                        <>
                             <input
                                 type="text"
                                 value={r.label}
@@ -282,7 +253,6 @@ const ReductionsSection: React.FC<ReductionsSectionProps> = ({
                                         e.target.value,
                                     )
                                 }
-                                style={{ width: 90 }}
                             />
                             <input
                                 type="number"
@@ -295,7 +265,6 @@ const ReductionsSection: React.FC<ReductionsSectionProps> = ({
                                         e.target.value,
                                     )
                                 }
-                                style={{ width: 60 }}
                             />
                             <select
                                 value={r.mode}
@@ -329,9 +298,9 @@ const ReductionsSection: React.FC<ReductionsSectionProps> = ({
                                 onClick={() => handleRemoveReduction(idx)}
                                 className="edit-remove"
                             >
-                                Remove
+                                &times;
                             </button>
-                        </div>
+                        </>
                     ))}
                 </div>
             </div>

@@ -1,9 +1,9 @@
-.reductions-section-root {
+.reductions {
     /* All reductions section styles are nested here for namespacing */
 
     .grid {
         display: grid;
-        grid-template-columns: 120px 1fr 120px;
+        grid-template-columns: auto 1fr auto;
         gap: 8px 16px;
         align-items: start;
         background: var(--reduction-bg, #f5f5f5);
@@ -22,12 +22,17 @@
 
     .popover {
         min-width: 340px;
-        max-width: 420px;
+        width: min(calc(100vw - 4rem), 600px);
         border-radius: 8px;
         box-shadow: 0 2px 16px rgba(0, 0, 0, 0.15);
         padding: 24px;
         background: var(--reduction-popover-bg, #fff);
         position: relative;
+        border: var(--border);
+
+        &::backdrop {
+            background-color: var(--shadow-color);
+        }
 
         .close {
             position: absolute;
@@ -49,8 +54,14 @@
     }
 
     .edit-list {
-        max-height: 220px;
-        overflow-y: auto;
+        display: grid;
+        gap: 5px;
+
+        grid-template-columns: 2fr 1fr auto auto auto;
+
+        input {
+            width: 100%;
+        }
     }
 
     .edit-row {

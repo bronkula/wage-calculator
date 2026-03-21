@@ -2,10 +2,13 @@
 
 :root {
     --bg: light-dark(#fff, #181a1b);
-    --shadow: 0 2px 8px light-dark(rgba(0, 0, 0, 0.08), rgba(0, 0, 0, 0.7));
+    --shadow-color: light-dark(rgba(0, 0, 0, 0.08), rgba(0, 0, 0, 0.7));
+    --shadow: 0 2px 8px var(--shadow-color);
     --border-radius: 1rem;
-    --border: 1px solid light-dark(#ccc, #333a40);
-    --border-main: 2px solid light-dark(#a3c9f7, #3a5a7a);
+    --border-color: light-dark(#ccc, #333a40);
+    --border: 1px solid var(--border-color);
+    --border-main-color: light-dark(#a3c9f7, #3a5a7a);
+    --border-main: 2px solid var(--border-main-color);
     --row-bg: light-dark(#f8f8fa, #23272b);
     --row-color: light-dark(#222, #e6e6e6);
     --main-bg: light-dark(#f0f6ff, #232e3a);
