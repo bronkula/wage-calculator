@@ -2,6 +2,7 @@
 import React from "react";
 import WageRow from "./WageRow";
 import { toMoney } from "../utils/wageUtils";
+import "./ReductionsSection.css";
 
 type Reduction = {
     label: string;
@@ -21,8 +22,7 @@ const ReductionsSection: React.FC<ReductionsSectionProps> = ({
     reductions,
     setReductions,
 }) => {
-    // Modal state
-    const [showModal, setShowModal] = React.useState(false);
+    // No modal state needed with popover API
     // Local state for new reduction form (inside modal)
     const [customReductionLabel, setCustomReductionLabel] = React.useState("");
     const [customReductionValue, setCustomReductionValue] = React.useState("");
@@ -122,92 +122,75 @@ const ReductionsSection: React.FC<ReductionsSectionProps> = ({
 
     return (
         <>
-            {/* Summary grid */}
-            <table
-                style={{
-                    width: "100%",
-                    borderCollapse: "collapse",
-                    marginBottom: 12,
-                }}
-            >
-                <thead>
-                    <tr style={{ background: "#f5f5f5" }}>
-                        <th style={{ textAlign: "left", padding: 6 }}>Type</th>
-                        <th style={{ textAlign: "left", padding: 6 }}>
-                            Reductions
-                        </th>
-                        <th style={{ textAlign: "left", padding: 6 }}>Total</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td style={{ padding: 6 }}>Pre-tax</td>
-                        <td style={{ padding: 6 }}>
-                            {pretaxReductions.length === 0 ? (
-                                <span style={{ color: "#888" }}>None</span>
-                            ) : (
-                                pretaxReductions.map((r, i) => (
-                                    <div key={i}>
-                                        {r.label} (
-                                        {r.mode === "percent"
-                                            ? `${r.value}%`
-                                            : `$${r.value}`}
-                                        )
-                                    </div>
-                                ))
-                            )}
-                        </td>
-                        <td style={{ padding: 6 }}>
-                            {pretaxSummary.percent}% + ${pretaxSummary.fixed}
-                        </td>
-                    </tr>
-                    <tr>
-                        <td style={{ padding: 6 }}>Tax</td>
-                        <td style={{ padding: 6 }}>
-                            {taxReductions.length === 0 ? (
-                                <span style={{ color: "#888" }}>None</span>
-                            ) : (
-                                taxReductions.map((r, i) => (
-                                    <div key={i}>
-                                        {r.label} (
-                                        {r.mode === "percent"
-                                            ? `${r.value}%`
-                                            : `$${r.value}`}
-                                        )
-                                    </div>
-                                ))
-                            )}
-                        </td>
-                        <td style={{ padding: 6 }}>
-                            {taxSummary.percent}% + ${taxSummary.fixed}
-                        </td>
-                    </tr>
-                    <tr>
-                        <td style={{ padding: 6 }}>Post-tax</td>
-                        <td style={{ padding: 6 }}>
-                            {posttaxReductions.length === 0 ? (
-                                <span style={{ color: "#888" }}>None</span>
-                            ) : (
-                                posttaxReductions.map((r, i) => (
-                                    <div key={i}>
-                                        {r.label} (
-                                        {r.mode === "percent"
-                                            ? `${r.value}%`
-                                            : `$${r.value}`}
-                                        )
-                                    </div>
-                                ))
-                            )}
-                        </td>
-                        <td style={{ padding: 6 }}>
-                            {posttaxSummary.percent}% + ${posttaxSummary.fixed}
-                        </td>
-                    </tr>
-                </tbody>
-            </table>
+            {/* CSS Grid summary for reductions */}
+            <div className="reductions-section-grid">
+                <div className="header">Type</div>
+                <div className="header">Reductions</div>
+                <div className="header">Total</div>
+                {/* Pre-tax row */}
+                <div>Pre-tax</div>
+                <div>
+                    {pretaxReductions.length === 0 ? (
+                        <span className="reductions-section-none">None</span>
+                    ) : (
+                        pretaxReductions.map((r, i) => (
+                            <div key={i}>
+                                {r.label} (
+                                {r.mode === "percent"
+                                    ? `${r.value}%`
+                                    : `$${r.value}`}
+                                )
+                            </div>
+                        ))
+                    )}
+                </div>
+                <div>
+                    {pretaxSummary.percent}% + ${pretaxSummary.fixed}
+                </div>
+                {/* Tax row */}
+                <div>Tax</div>
+                <div>
+                    {taxReductions.length === 0 ? (
+                        <span className="reductions-section-none">None</span>
+                    ) : (
+                        taxReductions.map((r, i) => (
+                            <div key={i}>
+                                {r.label} (
+                                {r.mode === "percent"
+                                    ? `${r.value}%`
+                                    : `$${r.value}`}
+                                )
+                            </div>
+                        ))
+                    )}
+                </div>
+                <div>
+                    {taxSummary.percent}% + ${taxSummary.fixed}
+                </div>
+                {/* Post-tax row */}
+                <div>Post-tax</div>
+                <div>
+                    {posttaxReductions.length === 0 ? (
+                        <span className="reductions-section-none">None</span>
+                    ) : (
+                        posttaxReductions.map((r, i) => (
+                            <div key={i}>
+                                {r.label} (
+                                {r.mode === "percent"
+                                    ? `${r.value}%`
+                                    : `$${r.value}`}
+                                )
+                            </div>
+                        ))
+                    )}
+                </div>
+                <div>
+                    {posttaxSummary.percent}% + ${posttaxSummary.fixed}
+                </div>
+            </div>
             <button
-                onClick={() => setShowModal(true)}
-                style={{ marginBottom: 16 }}
+                popoverTarget="reductions-popover"
+                className="reductions-section-edit-btn"
             >
                 Edit Reductions
             </button>
@@ -226,83 +209,113 @@ const ReductionsSection: React.FC<ReductionsSectionProps> = ({
                 <WageRow label="Net Yearly" value={toMoney(netWages.yearly)} />
             </div>
 
-            {/* Modal Popover for editing reductions */}
-            {showModal && (
-                <div
-                    style={{
-                        position: "fixed",
-                        top: 0,
-                        left: 0,
-                        width: "100vw",
-                        height: "100vh",
-                        background: "rgba(0,0,0,0.3)",
-                        zIndex: 1000,
-                        display: "flex",
-                        alignItems: "center",
-                        justifyContent: "center",
-                    }}
+            {/* Popover for editing reductions (native HTML popover API) */}
+            <div
+                id="reductions-popover"
+                popover="manual"
+                className="reductions-section-popover"
+            >
+                <button
+                    onClick={() =>
+                        (
+                            document.getElementById("reductions-popover") as any
+                        )?.hidePopover?.()
+                    }
+                    className="reductions-section-popover-close"
+                    aria-label="Close"
                 >
-                    <div
-                        style={{
-                            background: "#fff",
-                            borderRadius: 8,
-                            padding: 24,
-                            minWidth: 340,
-                            maxWidth: 420,
-                            boxShadow: "0 2px 16px rgba(0,0,0,0.15)",
-                            position: "relative",
-                        }}
+                    ×
+                </button>
+                <h3>Edit Reductions</h3>
+                <form
+                    onSubmit={handleAddReduction}
+                    className="reductions-section-form"
+                >
+                    <input
+                        type="text"
+                        placeholder="Label (e.g. 401k)"
+                        value={customReductionLabel}
+                        onChange={(e) =>
+                            setCustomReductionLabel(e.target.value)
+                        }
+                        style={{ width: "40%" }}
+                    />
+                    <input
+                        type="number"
+                        placeholder="Value"
+                        min="0"
+                        value={customReductionValue}
+                        onChange={(e) =>
+                            setCustomReductionValue(e.target.value)
+                        }
+                        style={{ width: 80 }}
+                    />
+                    <select
+                        value={customReductionMode}
+                        onChange={(e) =>
+                            setCustomReductionMode(
+                                e.target.value as "percent" | "fixed",
+                            )
+                        }
                     >
-                        <button
-                            onClick={() => setShowModal(false)}
-                            style={{
-                                position: "absolute",
-                                top: 8,
-                                right: 8,
-                                fontSize: 18,
-                                background: "none",
-                                border: "none",
-                                cursor: "pointer",
-                            }}
-                            aria-label="Close"
-                        >
-                            ×
-                        </button>
-                        <h3>Edit Reductions</h3>
-                        <form
-                            onSubmit={handleAddReduction}
-                            style={{
-                                display: "flex",
-                                flexWrap: "wrap",
-                                gap: 8,
-                                alignItems: "center",
-                                marginBottom: 16,
-                            }}
-                        >
+                        <option value="percent">%</option>
+                        <option value="fixed">$</option>
+                    </select>
+                    <select
+                        value={customReductionType}
+                        onChange={(e) =>
+                            setCustomReductionType(
+                                e.target.value as "pretax" | "tax" | "posttax",
+                            )
+                        }
+                    >
+                        <option value="pretax">Pre-tax</option>
+                        <option value="tax">Tax</option>
+                        <option value="posttax">Post-tax</option>
+                    </select>
+                    <button type="submit">Add</button>
+                </form>
+                {/* Editable list of reductions */}
+                <div className="reductions-section-edit-list">
+                    {reductions.length === 0 && (
+                        <div className="reductions-section-none">
+                            No reductions added.
+                        </div>
+                    )}
+                    {reductions.map((r, idx) => (
+                        <div key={idx} className="reductions-section-edit-row">
                             <input
                                 type="text"
-                                placeholder="Label (e.g. 401k)"
-                                value={customReductionLabel}
+                                value={r.label}
                                 onChange={(e) =>
-                                    setCustomReductionLabel(e.target.value)
+                                    handleReductionChange(
+                                        idx,
+                                        "label",
+                                        e.target.value,
+                                    )
                                 }
-                                style={{ width: "40%" }}
+                                style={{ width: 90 }}
                             />
                             <input
                                 type="number"
-                                placeholder="Value"
                                 min="0"
-                                value={customReductionValue}
+                                value={r.value}
                                 onChange={(e) =>
-                                    setCustomReductionValue(e.target.value)
+                                    handleReductionChange(
+                                        idx,
+                                        "value",
+                                        e.target.value,
+                                    )
                                 }
-                                style={{ width: 80 }}
+                                style={{ width: 60 }}
                             />
                             <select
-                                value={customReductionMode}
+                                value={r.mode}
                                 onChange={(e) =>
-                                    setCustomReductionMode(
-                                        e.target.value as "percent" | "fixed",
+                                    handleReductionChange(
+                                        idx,
+                                        "mode",
+                                        e.target.value,
                                     )
                                 }
                             >
@@ -310,13 +323,12 @@ const ReductionsSection: React.FC<ReductionsSectionProps> = ({
                                 <option value="fixed">$</option>
                             </select>
                             <select
-                                value={customReductionType}
+                                value={r.type}
                                 onChange={(e) =>
-                                    setCustomReductionType(
-                                        e.target.value as
-                                            | "pretax"
-                                            | "tax"
-                                            | "posttax",
+                                    handleReductionChange(
+                                        idx,
+                                        "type",
+                                        e.target.value,
                                     )
                                 }
                             >
@@ -324,94 +336,17 @@ const ReductionsSection: React.FC<ReductionsSectionProps> = ({
                                 <option value="tax">Tax</option>
                                 <option value="posttax">Post-tax</option>
                             </select>
-                            <button type="submit">Add</button>
-                        </form>
-                        {/* Editable list of reductions */}
-                        <div style={{ maxHeight: 220, overflowY: "auto" }}>
-                            {reductions.length === 0 && (
-                                <div style={{ color: "#888" }}>
-                                    No reductions added.
-                                </div>
-                            )}
-                            {reductions.map((r, idx) => (
-                                <div
-                                    key={idx}
-                                    style={{
-                                        display: "flex",
-                                        alignItems: "center",
-                                        gap: 6,
-                                        marginBottom: 6,
-                                    }}
-                                >
-                                    <input
-                                        type="text"
-                                        value={r.label}
-                                        onChange={(e) =>
-                                            handleReductionChange(
-                                                idx,
-                                                "label",
-                                                e.target.value,
-                                            )
-                                        }
-                                        style={{ width: 90 }}
-                                    />
-                                    <input
-                                        type="number"
-                                        min="0"
-                                        value={r.value}
-                                        onChange={(e) =>
-                                            handleReductionChange(
-                                                idx,
-                                                "value",
-                                                e.target.value,
-                                            )
-                                        }
-                                        style={{ width: 60 }}
-                                    />
-                                    <select
-                                        value={r.mode}
-                                        onChange={(e) =>
-                                            handleReductionChange(
-                                                idx,
-                                                "mode",
-                                                e.target.value,
-                                            )
-                                        }
-                                    >
-                                        <option value="percent">%</option>
-                                        <option value="fixed">$</option>
-                                    </select>
-                                    <select
-                                        value={r.type}
-                                        onChange={(e) =>
-                                            handleReductionChange(
-                                                idx,
-                                                "type",
-                                                e.target.value,
-                                            )
-                                        }
-                                    >
-                                        <option value="pretax">Pre-tax</option>
-                                        <option value="tax">Tax</option>
-                                        <option value="posttax">
-                                            Post-tax
-                                        </option>
-                                    </select>
-                                    <button
-                                        type="button"
-                                        onClick={() =>
-                                            handleRemoveReduction(idx)
-                                        }
-                                        style={{ marginLeft: 4 }}
-                                    >
-                                        Remove
-                                    </button>
-                                </div>
-                            ))}
+                            <button
+                                type="button"
+                                onClick={() => handleRemoveReduction(idx)}
+                                className="reductions-section-edit-remove"
+                            >
+                                Remove
+                            </button>
                         </div>
-                    </div>
+                    ))}
                 </div>
-            )}
+            </div>
         </>
     );
 };
