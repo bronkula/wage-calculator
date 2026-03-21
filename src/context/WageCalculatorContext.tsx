@@ -30,6 +30,10 @@ interface WageCalculatorContextType {
     wages: Record<string, number>;
     reductions: Reduction[];
     setReductions: React.Dispatch<React.SetStateAction<Reduction[]>>;
+    paySchedule: "biweekly" | "semimonthly";
+    setPaySchedule: React.Dispatch<
+        React.SetStateAction<"biweekly" | "semimonthly">
+    >;
 }
 
 const WageCalculatorContext = createContext<
@@ -50,6 +54,10 @@ export const WageCalculatorProvider: React.FC<{
         { label: "State Tax", value: 5, mode: "percent", type: "tax" },
         { label: "Insurance", value: 50, mode: "fixed", type: "posttax" },
     ]);
+    // paySchedule: "biweekly" (every two weeks) or "semimonthly" (twice monthly)
+    const [paySchedule, setPaySchedule] = useState<"biweekly" | "semimonthly">(
+        "biweekly",
+    );
 
     const wages = useMemo(() => {
         if (type !== "input") {
@@ -80,6 +88,8 @@ export const WageCalculatorProvider: React.FC<{
                 wages,
                 reductions,
                 setReductions,
+                paySchedule,
+                setPaySchedule,
             }}
         >
             {children}

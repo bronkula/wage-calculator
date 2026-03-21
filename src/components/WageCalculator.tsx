@@ -25,6 +25,8 @@ const WageCalculatorInner: React.FC = () => {
         wages,
         reductions,
         setReductions,
+        paySchedule,
+        setPaySchedule,
     } = useWageCalculator();
 
     React.useEffect(() => {
@@ -69,7 +71,33 @@ const WageCalculatorInner: React.FC = () => {
                             onTypeChange={handleTypeChange}
                         />
                     </div>
-
+                    <div className="row split">
+                        <label>Pay Schedule</label>
+                        <div>
+                            <label>
+                                <input
+                                    type="radio"
+                                    name="paySchedule"
+                                    value="biweekly"
+                                    checked={paySchedule === "biweekly"}
+                                    onChange={() => setPaySchedule("biweekly")}
+                                />
+                                Every Two Weeks
+                            </label>
+                            <label style={{ marginLeft: 16 }}>
+                                <input
+                                    type="radio"
+                                    name="paySchedule"
+                                    value="semimonthly"
+                                    checked={paySchedule === "semimonthly"}
+                                    onChange={() =>
+                                        setPaySchedule("semimonthly")
+                                    }
+                                />
+                                Twice Monthly
+                            </label>
+                        </div>
+                    </div>
                     <WageRow label="Hourly" value={toMoney(wages.hourly)} />
                     <WageRow label="Daily" value={toMoney(wages.daily)} />
                     <WageRow label="Weekly" value={toMoney(wages.weekly)} />
@@ -112,6 +140,7 @@ const WageCalculatorInner: React.FC = () => {
                     wages={wages}
                     reductions={reductions}
                     setReductions={setReductions}
+                    paySchedule={paySchedule}
                 />
             </div>
         </div>

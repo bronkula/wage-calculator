@@ -15,12 +15,14 @@ interface ReductionsSectionProps {
     wages: Record<string, number>;
     reductions: Reduction[];
     setReductions: React.Dispatch<React.SetStateAction<Reduction[]>>;
+    paySchedule: "biweekly" | "semimonthly";
 }
 
 const ReductionsSection: React.FC<ReductionsSectionProps> = ({
     wages,
     reductions,
     setReductions,
+    paySchedule,
 }) => {
     // No modal state needed with popover API
     // Local state for new reduction form (inside modal)
@@ -169,9 +171,23 @@ const ReductionsSection: React.FC<ReductionsSectionProps> = ({
 
             <div>Net Wages After All Reductions:</div>
             <div>
-                <WageRow label="Net Hourly" value={toMoney(netWages.hourly)} />
-                <WageRow label="Net Daily" value={toMoney(netWages.daily)} />
-                <WageRow label="Net Weekly" value={toMoney(netWages.weekly)} />
+                {/* Net Per Paycheck Calculation */}
+                {(() => {
+                    let perPaycheck = 0;
+                    let label = "Net Per Paycheck";
+                    if (paySchedule === "biweekly") {
+                        // 26 paychecks per year
+                        perPaycheck = netWages.yearly / 26;
+                        label = "Net Per Paycheck (Every Two Weeks)";
+                    } else if (paySchedule === "semimonthly") {
+                        // 24 paychecks per year
+                        perPaycheck = netWages.yearly / 24;
+                        label = "Net Per Paycheck (Twice Monthly)";
+                    }
+                    return (
+                        <WageRow label={label} value={toMoney(perPaycheck)} />
+                    );
+                })()}
                 <WageRow
                     label="Net Monthly"
                     value={toMoney(netWages.monthly)}
