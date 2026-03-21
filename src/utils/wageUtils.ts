@@ -1,11 +1,14 @@
 // Utility for wage calculations
 
-const HOURS_PER_DAY = 8;
-const DAYS_PER_WEEK = 5;
-const WEEKS_PER_YEAR = 52;
 const MONTHS_PER_YEAR = 12;
 
-export function calculateWages(amount: number, type: string) {
+export function calculateWages(
+    amount: number,
+    type: string,
+    hoursPerDay: number = 8,
+    daysPerWeek: number = 5,
+    weeksPerYear: number = 52,
+) {
     let hourly = 0,
         daily = 0,
         weekly = 0,
@@ -14,41 +17,49 @@ export function calculateWages(amount: number, type: string) {
     switch (type) {
         case "hour":
             hourly = amount;
-            daily = hourly * HOURS_PER_DAY;
-            weekly = daily * DAYS_PER_WEEK;
-            monthly = (weekly * WEEKS_PER_YEAR) / MONTHS_PER_YEAR;
-            yearly = weekly * WEEKS_PER_YEAR;
+            daily = hourly * hoursPerDay;
+            weekly = daily * daysPerWeek;
+            monthly = (weekly * weeksPerYear) / MONTHS_PER_YEAR;
+            yearly = weekly * weeksPerYear;
             break;
         case "day":
             daily = amount;
-            hourly = daily / HOURS_PER_DAY;
-            weekly = daily * DAYS_PER_WEEK;
-            monthly = (weekly * WEEKS_PER_YEAR) / MONTHS_PER_YEAR;
-            yearly = weekly * WEEKS_PER_YEAR;
+            hourly = daily / hoursPerDay;
+            weekly = daily * daysPerWeek;
+            monthly = (weekly * weeksPerYear) / MONTHS_PER_YEAR;
+            yearly = weekly * weeksPerYear;
             break;
         case "week":
             weekly = amount;
-            daily = weekly / DAYS_PER_WEEK;
-            hourly = daily / HOURS_PER_DAY;
-            monthly = (weekly * WEEKS_PER_YEAR) / MONTHS_PER_YEAR;
-            yearly = weekly * WEEKS_PER_YEAR;
+            daily = weekly / daysPerWeek;
+            hourly = daily / hoursPerDay;
+            monthly = (weekly * weeksPerYear) / MONTHS_PER_YEAR;
+            yearly = weekly * weeksPerYear;
             break;
         case "month":
             monthly = amount;
-            weekly = (monthly * MONTHS_PER_YEAR) / WEEKS_PER_YEAR;
-            daily = weekly / DAYS_PER_WEEK;
-            hourly = daily / HOURS_PER_DAY;
+            weekly = (monthly * MONTHS_PER_YEAR) / weeksPerYear;
+            daily = weekly / daysPerWeek;
+            hourly = daily / hoursPerDay;
             yearly = monthly * MONTHS_PER_YEAR;
             break;
         case "year":
             yearly = amount;
-            weekly = yearly / WEEKS_PER_YEAR;
+            weekly = yearly / weeksPerYear;
             monthly = yearly / MONTHS_PER_YEAR;
-            daily = weekly / DAYS_PER_WEEK;
-            hourly = daily / HOURS_PER_DAY;
+            daily = weekly / daysPerWeek;
+            hourly = daily / hoursPerDay;
             break;
         default:
             break;
     }
     return { hourly, daily, weekly, monthly, yearly };
 }
+
+// Money formatter
+export const toMoney = (n: number) =>
+    n.toLocaleString(undefined, {
+        style: "currency",
+        currency: "USD",
+        maximumFractionDigits: 2,
+    });

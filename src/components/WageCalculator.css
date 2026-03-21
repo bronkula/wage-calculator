@@ -1,14 +1,4 @@
 .wage-calculator {
-    padding: 2rem;
-    max-width: 400px;
-    margin: 2rem auto;
-
-    h2 {
-        margin-block: 0;
-        font-size: 1.2rem;
-        text-align: center;
-    }
-
     .row {
         margin-block: 1rem;
         align-items: center;
@@ -39,4 +29,14 @@
     border-radius: var(--border-radius);
     background: var(--bg);
     box-shadow: var(--shadow);
+    max-width: 400px;
+    margin: 2rem auto;
+    padding: 2rem;
+
+    h2,
+    h3 {
+        margin-block: 0;
+        font-size: 1.2rem;
+        text-align: center;
+    }
 }

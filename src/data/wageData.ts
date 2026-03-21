@@ -17,3 +17,7 @@ export const defaultWages = {
     monthly: 0,
     yearly: 0,
 };
+
+export const DEFAULT_HOURS_PER_DAY = 8;
+export const DEFAULT_DAYS_PER_WEEK = 5;
+export const DEFAULT_WEEKS_PER_YEAR = 52;
