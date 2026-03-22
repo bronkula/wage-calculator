@@ -20,6 +20,9 @@ const ReductionBreakdownPopover: React.FC<ReductionBreakdownPopoverProps> = ({
         reductions,
         true,
     ) as ReductionBreakdownItem[];
+    // Track cumulative reduction for milestones
+    //
+    // For subgrid, milestones will span the grid and show extra info
     return (
         <div className="popover">
             <button
@@ -41,12 +44,32 @@ const ReductionBreakdownPopover: React.FC<ReductionBreakdownPopoverProps> = ({
                 <div className="breakdown-header amount">Amount</div>
                 {breakdown.map((row, i) => {
                     if (row.type.startsWith("milestone-")) {
+                        // Find all reductions since last milestone
+                        let milestoneReduction = 0;
+                        let j = i - 1;
+                        while (
+                            j >= 0 &&
+                            !breakdown[j].type.startsWith("milestone-") &&
+                            breakdown[j].type !== "gross"
+                        ) {
+                            milestoneReduction += breakdown[j].value;
+                            j--;
+                        }
+                        const milestoneNet = row.value;
+                        //
                         return (
-                            <div key={i} className="milestone">
-                                {row.label}: {toMoney(row.value)}
+                            <div key={i} className="milestone-row">
+                                <div className="label">{row.label}</div>
+                                <div className="amount">
+                                    {toMoney(milestoneReduction)}
+                                </div>
+                                <div className="net">
+                                    {toMoney(milestoneNet)}
+                                </div>
                             </div>
                         );
                     }
+                    // For normal rows, show label, amount, and net so far (empty)
                     return [
                         <div key={i + "-label"}>{row.label}</div>,
                         <div key={i + "-amount"} className="amount">

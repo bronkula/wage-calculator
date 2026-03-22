@@ -14,14 +14,26 @@
     .amount {
         text-align: right;
     }
-    .milestone {
-        font-weight: 600;
-        background: var(--reduction-milestone-bg, light-dark(#f0f6ff, #232e3a));
-        color: var(--reduction-milestone-color, inherit);
-        padding: 0.5em 0.5em;
-        border-radius: 0.5em;
-        margin: 0.25em 0;
-        grid-column: 1 / span 2;
+    .milestone-row {
+        display: contents;
+
+        .label,
+        .amount,
+        .net {
+            font-weight: 600;
+        }
+        .label {
+            grid-column: 1;
+            font-weight: 500;
+        }
+        .amount {
+            grid-column: 2;
+            text-align: right;
+        }
+        .net {
+            grid-column: 2;
+            text-align: right;
+        }
     }
 }
 .reductions {

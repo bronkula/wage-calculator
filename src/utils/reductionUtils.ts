@@ -68,7 +68,7 @@ export function applyReductionsDetailed(
             const percentOfGross =
                 gross > 0 ? (milestoneValue / gross) * 100 : 0;
             breakdown.push({
-                label: `${milestoneLabel} (${percentOfGross.toFixed(2)}%)`,
+                label: `${milestoneLabel} (${(100 - percentOfGross).toFixed(2)}%)`,
                 value: milestoneValue,
                 type: `milestone-${type}`,
             });
