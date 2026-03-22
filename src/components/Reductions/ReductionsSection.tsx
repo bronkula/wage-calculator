@@ -127,7 +127,8 @@ const ReductionsSection: React.FC<ReductionsSectionProps> = ({
 
     return (
         <div className="reductions">
-            <div className="aligned-right">
+            <div className="row split">
+                <span></span>
                 <button popoverTarget="reductions-popover" className="btn">
                     Edit Reductions
                 </button>

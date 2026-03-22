@@ -2,7 +2,7 @@
     .main-amount {
         input {
             font-size: 1.5em;
-            background: var(--main-bg);
+            background-color: var(--main-bg);
             border-width: 0;
             border-radius: 5px;
             padding: 0.5rem 1rem;
@@ -15,7 +15,7 @@
 .card {
     border: var(--border);
     border-radius: var(--border-radius);
-    background: var(--bg);
+    background-color: var(--bg);
     box-shadow: var(--shadow);
     max-width: 400px;
     margin: 1rem auto;
@@ -39,12 +39,13 @@
     &.condensed {
         margin-block: 0.5rem;
     }
-    input {
-        width: 12ch;
+    input,
+    select {
         border-width: 0;
         border-radius: 5px;
         padding: 0.2rem;
         text-align: right;
         font: inherit;
+        background-color: var(--main-bg);
     }
 }

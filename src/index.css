@@ -23,3 +23,24 @@ body {
     font-family:
         "Segoe UI", "Arial", "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
+
+input,
+select {
+    background-color: var(--main-bg);
+    font: inherit;
+    border-width: 0;
+    border-radius: 5px;
+    padding: 0.2rem 0.5rem;
+    &:focus {
+        outline: hsl(from var(--main-bg) h s 50% / 0.5) solid 1px;
+    }
+}
+
+button {
+    background-color: var(--main-bg);
+    font: inherit;
+    border-width: 0;
+    border-radius: 5px;
+    padding: 0.2rem 0.5rem;
+    cursor: pointer;
+}
