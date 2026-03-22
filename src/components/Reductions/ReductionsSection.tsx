@@ -85,32 +85,41 @@ const ReductionsSection: React.FC<ReductionsSectionProps> = ({
     const taxReductions = reductions.filter((r) => r.type === "tax");
     const posttaxReductions = reductions.filter((r) => r.type === "posttax");
 
-    // Helper to apply reductions to a wage value
-    function applyReductions(base: number, reductionsArr: Reduction[]) {
-        let value = base;
-        // Apply percent reductions first, then fixed
-        reductionsArr.forEach((r) => {
-            if (r.mode === "percent") {
-                value = value * (1 - r.value / 100);
-            }
-        });
-        reductionsArr.forEach((r) => {
-            if (r.mode === "fixed") {
-                value = value - r.value;
-            }
+    // Unified reduction application logic (step-by-step, by type and mode)
+    function applyAllReductions(gross: number, reductions: Reduction[]) {
+        let value = gross;
+        const types: ("pretax" | "tax" | "posttax")[] = [
+            "pretax",
+            "tax",
+            "posttax",
+        ];
+        types.forEach((type) => {
+            // Percent first
+            reductions
+                .filter((r) => r.type === type && r.mode === "percent")
+                .forEach((r) => {
+                    value = value * (1 - r.value / 100);
+                });
+            // Fixed
+            reductions
+                .filter((r) => r.type === type && r.mode === "fixed")
+                .forEach((r) => {
+                    value = value - r.value;
+                });
         });
         return value;
     }
 
-    // Calculate net wages after reductions, applying taxReductions between pretax and posttax
-    const netWages = Object.fromEntries(
-        Object.entries(wages).map(([key, value]) => {
-            const afterPretax = applyReductions(value, pretaxReductions);
-            const afterTax = applyReductions(afterPretax, taxReductions);
-            const afterPosttax = applyReductions(afterTax, posttaxReductions);
-            return [key, afterPosttax];
-        }),
-    );
+    // Calculate net wages for each period using the unified logic
+    const paycheckGross = wages.yearly / (paySchedule === "biweekly" ? 26 : 24);
+    const netPaycheck = applyAllReductions(paycheckGross, reductions);
+    const netMonthly = applyAllReductions(wages.monthly, reductions);
+    const netYearly = applyAllReductions(wages.yearly, reductions);
+    const netWages = {
+        paycheck: netPaycheck,
+        monthly: netMonthly,
+        yearly: netYearly,
+    };
 
     // Calculate total reduction summary for display
     function getReductionSummary(reductionsArr: Reduction[]) {
@@ -217,23 +226,12 @@ const ReductionsSection: React.FC<ReductionsSectionProps> = ({
 
                     {/* Paycheck row */}
                     <div>Paycheck</div>
+                    <div className="money-cell">{toMoney(paycheckGross)}</div>
                     <div className="money-cell">
-                        {toMoney(
-                            wages.yearly /
-                                (paySchedule === "biweekly" ? 26 : 24),
-                        )}
+                        {toMoney(paycheckGross - netWages.paycheck)}
                     </div>
                     <div className="money-cell">
-                        {toMoney(
-                            wages.yearly /
-                                (paySchedule === "biweekly" ? 26 : 24) -
-                                getNetPerPaycheck(netWages.yearly, paySchedule),
-                        )}
-                    </div>
-                    <div className="money-cell">
-                        {toMoney(
-                            getNetPerPaycheck(netWages.yearly, paySchedule),
-                        )}
+                        {toMoney(netWages.paycheck)}
                     </div>
 
                     {/* Monthly row */}
