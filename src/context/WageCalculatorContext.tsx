@@ -1,4 +1,10 @@
-import React, { createContext, useContext, useState, useMemo } from "react";
+import React, {
+    createContext,
+    useContext,
+    useState,
+    useMemo,
+    useEffect,
+} from "react";
 import {
     defaultType,
     defaultMainAmount,
@@ -43,21 +49,66 @@ const WageCalculatorContext = createContext<
 export const WageCalculatorProvider: React.FC<{
     children: React.ReactNode;
 }> = ({ children }) => {
-    const [type, setType] = useState(defaultType);
-    const [mainAmount, setMainAmount] = useState(defaultMainAmount);
-    const [hoursPerDay, setHoursPerDay] = useState(DEFAULT_HOURS_PER_DAY);
-    const [daysPerWeek, setDaysPerWeek] = useState(DEFAULT_DAYS_PER_WEEK);
-    const [weeksPerYear, setWeeksPerYear] = useState(DEFAULT_WEEKS_PER_YEAR);
-    const [reductions, setReductions] = useState<Reduction[]>([
-        { label: "401k", value: 250, mode: "fixed", type: "pretax" },
-        { label: "Federal Tax", value: 20, mode: "percent", type: "tax" },
-        { label: "State Tax", value: 5, mode: "percent", type: "tax" },
-        { label: "Insurance", value: 50, mode: "fixed", type: "posttax" },
-    ]);
-    // paySchedule: "biweekly" (every two weeks) or "semimonthly" (twice monthly)
-    const [paySchedule, setPaySchedule] = useState<"biweekly" | "semimonthly">(
-        "biweekly",
+    // Load from localStorage or use defaults
+    const getLS = <T,>(key: string, fallback: T): T => {
+        try {
+            const val = localStorage.getItem(key);
+            if (val !== null) return JSON.parse(val);
+        } catch {
+            // If parsing fails
+        }
+        return fallback;
+    };
+
+    const [type, setType] = useState<string>(() =>
+        getLS("wc_type", defaultType),
     );
+    const [mainAmount, setMainAmount] = useState<number>(() =>
+        getLS("wc_mainAmount", defaultMainAmount),
+    );
+    const [hoursPerDay, setHoursPerDay] = useState<number>(() =>
+        getLS("wc_hoursPerDay", DEFAULT_HOURS_PER_DAY),
+    );
+    const [daysPerWeek, setDaysPerWeek] = useState<number>(() =>
+        getLS("wc_daysPerWeek", DEFAULT_DAYS_PER_WEEK),
+    );
+    const [weeksPerYear, setWeeksPerYear] = useState<number>(() =>
+        getLS("wc_weeksPerYear", DEFAULT_WEEKS_PER_YEAR),
+    );
+    const [reductions, setReductions] = useState<Reduction[]>(() =>
+        getLS("wc_reductions", [
+            { label: "401k", value: 250, mode: "fixed", type: "pretax" },
+            { label: "Federal Tax", value: 20, mode: "percent", type: "tax" },
+            { label: "State Tax", value: 5, mode: "percent", type: "tax" },
+            { label: "Insurance", value: 50, mode: "fixed", type: "posttax" },
+        ]),
+    );
+    const [paySchedule, setPaySchedule] = useState<"biweekly" | "semimonthly">(
+        () => getLS("wc_paySchedule", "biweekly"),
+    );
+
+    // Persist to localStorage on change
+    useEffect(() => {
+        localStorage.setItem("wc_type", JSON.stringify(type));
+    }, [type]);
+    useEffect(() => {
+        localStorage.setItem("wc_mainAmount", JSON.stringify(mainAmount));
+    }, [mainAmount]);
+    useEffect(() => {
+        localStorage.setItem("wc_hoursPerDay", JSON.stringify(hoursPerDay));
+    }, [hoursPerDay]);
+    useEffect(() => {
+        localStorage.setItem("wc_daysPerWeek", JSON.stringify(daysPerWeek));
+    }, [daysPerWeek]);
+    useEffect(() => {
+        localStorage.setItem("wc_weeksPerYear", JSON.stringify(weeksPerYear));
+    }, [weeksPerYear]);
+    useEffect(() => {
+        localStorage.setItem("wc_reductions", JSON.stringify(reductions));
+    }, [reductions]);
+    useEffect(() => {
+        localStorage.setItem("wc_paySchedule", JSON.stringify(paySchedule));
+    }, [paySchedule]);
 
     const wages = useMemo(() => {
         if (type !== "input") {
