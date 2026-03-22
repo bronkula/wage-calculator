@@ -26,15 +26,6 @@ type Settings = {
     reductions: Reduction[];
     paySchedule: "biweekly" | "semimonthly";
 };
-// const settingsKeys = [
-//     "type",
-//     "mainAmount",
-//     "hoursPerDay",
-//     "daysPerWeek",
-//     "weeksPerYear",
-//     "reductions",
-//     "paySchedule",
-// ];
 
 interface WageCalculatorContextType {
     type: string;
@@ -143,20 +134,6 @@ export const WageCalculatorProvider: React.FC<
         settings.daysPerWeek,
         settings.weeksPerYear,
     ]);
-
-    // const outputValues = settingsKeys.reduce((acc, key) => {
-    //     acc[key] = settings[key as keyof Settings];
-    //     acc["set" + key.charAt(0).toUpperCase() + key.slice(1)] = (v: any) =>
-    //         dispatch({
-    //             type: "SET_FIELD",
-    //             field: key,
-    //             value:
-    //                 typeof v === "function"
-    //                     ? v(settings[key as keyof Settings])
-    //                     : v,
-    //         });
-    //     return acc;
-    // }, {});
 
     // Provide context with reducer dispatchers for each field
     return (
