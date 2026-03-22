@@ -1,64 +1,25 @@
 import React from "react";
-import { toMoney, getNetPerPaycheck } from "../../utils/wageUtils";
+import { toMoney } from "../../utils/wageUtils";
+import {
+    applyReductionsDetailed,
+    type ReductionBreakdownItem,
+} from "../../utils/reductionUtils";
 import type { Reduction } from "./ReductionsSection";
 
 interface ReductionBreakdownPopoverProps {
     gross: number;
     reductions: Reduction[];
-    paySchedule: "biweekly" | "semimonthly";
-}
-
-// Helper to apply reductions and track each step
-function getReductionBreakdown(
-    gross: number,
-    reductions: Reduction[],
-): Array<{ label: string; value: number; type: string }> {
-    let value = gross;
-    const breakdown: Array<{ label: string; value: number; type: string }> = [
-        { label: "Gross", value, type: "gross" },
-    ];
-    // Group by type
-    const types: ("pretax" | "tax" | "posttax")[] = [
-        "pretax",
-        "tax",
-        "posttax",
-    ];
-    types.forEach((type) => {
-        // Percent first
-        reductions
-            .filter((r) => r.type === type && r.mode === "percent")
-            .forEach((r) => {
-                const before = value;
-                value = value * (1 - r.value / 100);
-                breakdown.push({
-                    label: `${r.label} (-${r.value}%)`,
-                    value: before - value,
-                    type,
-                });
-            });
-        // Fixed
-        reductions
-            .filter((r) => r.type === type && r.mode === "fixed")
-            .forEach((r) => {
-                const before = value;
-                value = value - r.value;
-                breakdown.push({
-                    label: `${r.label} (-$${r.value})`,
-                    value: before - value,
-                    type,
-                });
-            });
-    });
-    breakdown.push({ label: "Net Paycheck", value, type: "net" });
-    return breakdown;
 }
 
 const ReductionBreakdownPopover: React.FC<ReductionBreakdownPopoverProps> = ({
     gross,
     reductions,
-    paySchedule,
 }) => {
-    const breakdown = getReductionBreakdown(gross, reductions);
+    const breakdown = applyReductionsDetailed(
+        gross,
+        reductions,
+        true,
+    ) as ReductionBreakdownItem[];
     return (
         <div className="popover">
             <button

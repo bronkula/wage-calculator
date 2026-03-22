@@ -1,7 +1,8 @@
 // ...existing code...
 
 import React from "react";
-import { toMoney, getNetPerPaycheck } from "../../utils/wageUtils";
+import { toMoney } from "../../utils/wageUtils";
+import { applyReductionsDetailed } from "../../utils/reductionUtils";
 import "./ReductionsSection.css";
 import { EditableReductionRow } from "./ReductionRow";
 import ReductionForm from "./ReductionForm";
@@ -85,36 +86,20 @@ const ReductionsSection: React.FC<ReductionsSectionProps> = ({
     const taxReductions = reductions.filter((r) => r.type === "tax");
     const posttaxReductions = reductions.filter((r) => r.type === "posttax");
 
-    // Unified reduction application logic (step-by-step, by type and mode)
-    function applyAllReductions(gross: number, reductions: Reduction[]) {
-        let value = gross;
-        const types: ("pretax" | "tax" | "posttax")[] = [
-            "pretax",
-            "tax",
-            "posttax",
-        ];
-        types.forEach((type) => {
-            // Percent first
-            reductions
-                .filter((r) => r.type === type && r.mode === "percent")
-                .forEach((r) => {
-                    value = value * (1 - r.value / 100);
-                });
-            // Fixed
-            reductions
-                .filter((r) => r.type === type && r.mode === "fixed")
-                .forEach((r) => {
-                    value = value - r.value;
-                });
-        });
-        return value;
-    }
-
-    // Calculate net wages for each period using the unified logic
+    // Calculate net wages for each period using the shared utility
     const paycheckGross = wages.yearly / (paySchedule === "biweekly" ? 26 : 24);
-    const netPaycheck = applyAllReductions(paycheckGross, reductions);
-    const netMonthly = applyAllReductions(wages.monthly, reductions);
-    const netYearly = applyAllReductions(wages.yearly, reductions);
+    const netPaycheck = applyReductionsDetailed(
+        paycheckGross,
+        reductions,
+    ) as number;
+    const netMonthly = applyReductionsDetailed(
+        wages.monthly,
+        reductions,
+    ) as number;
+    const netYearly = applyReductionsDetailed(
+        wages.yearly,
+        reductions,
+    ) as number;
     const netWages = {
         paycheck: netPaycheck,
         monthly: netMonthly,
@@ -214,7 +199,6 @@ const ReductionsSection: React.FC<ReductionsSectionProps> = ({
                         wages.yearly / (paySchedule === "biweekly" ? 26 : 24)
                     }
                     reductions={reductions}
-                    paySchedule={paySchedule}
                 />
             </div>
             <div style={{ marginTop: "1em" }}>
