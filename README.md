@@ -1,73 +1,24 @@
-# React + TypeScript + Vite
+# Wage Calculator
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## GitHub Pages Deployment
 
-Currently, two official plugins are available:
+This project is configured for automatic deployment to GitHub Pages using GitHub Actions.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+### How it works
 
-## React Compiler
+- On every push to the `main` branch, a CI/CD pipeline builds the app and deploys it to the `gh-pages` branch.
+- The site is then served from GitHub Pages at `https://<your-username>.github.io/wage-calculator/`.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### Setup steps
 
-## Expanding the ESLint configuration
+1. Make sure your repository is public (or enable GitHub Pages for private repos if you have GitHub Pro).
+2. In your repository settings, set GitHub Pages to deploy from the `gh-pages` branch (root or `/` folder).
+3. Push to `main`—the workflow will build and deploy automatically.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+### Notes
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- The Vite build is configured to use the correct base path (`/wage-calculator/`).
+- No manual deployment is needed; everything is automated.
+- You can monitor deployment status in the Actions tab on GitHub.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
-
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+---
