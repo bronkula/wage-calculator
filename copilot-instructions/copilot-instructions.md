@@ -9,6 +9,6 @@
 
 ## Dos
 
+- Use nesting for all component-specific styles (e.g. .popover .breakdown-grid, not .popover-breakdown-grid)
 - Use light-dark() function for colors
-- Nest styles for better readability and maintainability
 - Add general classes to App.css and specific component styles to their respective CSS files

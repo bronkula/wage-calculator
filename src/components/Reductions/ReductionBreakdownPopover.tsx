@@ -36,28 +36,27 @@ const ReductionBreakdownPopover: React.FC<ReductionBreakdownPopoverProps> = ({
                 ×
             </button>
             <h3>Paycheck Reduction Breakdown</h3>
-            <table style={{ width: "100%", marginTop: 12 }}>
-                <thead>
-                    <tr>
-                        <th style={{ textAlign: "left" }}>Item</th>
-                        <th style={{ textAlign: "right" }}>Amount</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {breakdown.map((row, i) => (
-                        <tr key={i}>
-                            <td>{row.label}</td>
-                            <td style={{ textAlign: "right" }}>
-                                {row.type === "gross"
-                                    ? toMoney(row.value)
-                                    : row.type === "net"
-                                      ? toMoney(row.value)
-                                      : `-${toMoney(row.value)}`}
-                            </td>
-                        </tr>
-                    ))}
-                </tbody>
-            </table>
+            <div className="breakdown-grid">
+                <div className="breakdown-header">Item</div>
+                <div className="breakdown-header amount">Amount</div>
+                {breakdown.map((row, i) => {
+                    if (row.type.startsWith("milestone-")) {
+                        return (
+                            <div key={i} className="milestone">
+                                {row.label}: {toMoney(row.value)}
+                            </div>
+                        );
+                    }
+                    return [
+                        <div key={i + "-label"}>{row.label}</div>,
+                        <div key={i + "-amount"} className="amount">
+                            {row.type === "gross" || row.type === "net"
+                                ? toMoney(row.value)
+                                : `-${toMoney(row.value)}`}
+                        </div>,
+                    ];
+                })}
+            </div>
         </div>
     );
 };

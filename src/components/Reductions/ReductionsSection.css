@@ -1,3 +1,29 @@
+.popover {
+    .breakdown-grid {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 0.5em 1.5em;
+        margin-top: 1em;
+        width: 100%;
+    }
+    .breakdown-header {
+        font-weight: 600;
+        padding-bottom: 0.25em;
+        border-bottom: 1px solid var(--border-color);
+    }
+    .amount {
+        text-align: right;
+    }
+    .milestone {
+        font-weight: 600;
+        background: var(--reduction-milestone-bg, light-dark(#f0f6ff, #232e3a));
+        color: var(--reduction-milestone-color, inherit);
+        padding: 0.5em 0.5em;
+        border-radius: 0.5em;
+        margin: 0.25em 0;
+        grid-column: 1 / span 2;
+    }
+}
 .reductions {
     /* All reductions section styles are nested here for namespacing */
 
@@ -90,6 +116,8 @@
     --reduction-bg: #f5f5f5;
     --reduction-none: #888;
     --reduction-popover-bg: #fff;
+    --reduction-milestone-bg: light-dark(#f0f6ff, #232e3a);
+    --reduction-milestone-color: inherit;
 }
 @media (prefers-color-scheme: dark) {
     :root {

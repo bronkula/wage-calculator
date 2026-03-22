@@ -56,6 +56,23 @@ export function applyReductionsDetailed(
                     });
                 }
             });
+        // Insert milestone after each type
+        if (withBreakdown) {
+            const milestoneLabel =
+                type === "pretax"
+                    ? "After Pre-tax"
+                    : type === "tax"
+                      ? "After Tax"
+                      : "After Post-tax";
+            const milestoneValue = value;
+            const percentOfGross =
+                gross > 0 ? (milestoneValue / gross) * 100 : 0;
+            breakdown.push({
+                label: `${milestoneLabel} (${percentOfGross.toFixed(2)}%)`,
+                value: milestoneValue,
+                type: `milestone-${type}`,
+            });
+        }
     });
     if (withBreakdown) {
         breakdown.push({ label: "Net Paycheck", value, type: "net" });
