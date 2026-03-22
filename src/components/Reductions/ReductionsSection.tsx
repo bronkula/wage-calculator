@@ -5,6 +5,7 @@ import { toMoney, getNetPerPaycheck } from "../../utils/wageUtils";
 import "./ReductionsSection.css";
 import { EditableReductionRow } from "./ReductionRow";
 import ReductionForm from "./ReductionForm";
+import ReductionBreakdownPopover from "./ReductionBreakdownPopover";
 
 export type Reduction = {
     label: string;
@@ -128,7 +129,13 @@ const ReductionsSection: React.FC<ReductionsSectionProps> = ({
     return (
         <div className="reductions">
             <div className="row split">
-                <span></span>
+                <button
+                    popoverTarget="reduction-breakdown-popover"
+                    className="btn"
+                    style={{ marginRight: 8 }}
+                >
+                    Show Paycheck Breakdown
+                </button>
                 <button popoverTarget="reductions-popover" className="btn">
                     Edit Reductions
                 </button>
@@ -190,6 +197,16 @@ const ReductionsSection: React.FC<ReductionsSectionProps> = ({
                     <option value="biweekly">Every Two Weeks</option>
                     <option value="semimonthly">Twice Monthly</option>
                 </select>
+            </div>
+            {/* Popover for paycheck reduction breakdown */}
+            <div id="reduction-breakdown-popover" popover="auto">
+                <ReductionBreakdownPopover
+                    gross={
+                        wages.yearly / (paySchedule === "biweekly" ? 26 : 24)
+                    }
+                    reductions={reductions}
+                    paySchedule={paySchedule}
+                />
             </div>
             <div style={{ marginTop: "1em" }}>
                 <div className="net-grid">

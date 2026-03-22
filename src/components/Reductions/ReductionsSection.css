@@ -12,7 +12,7 @@
         margin-bottom: 16px;
 
         .header {
-            font-weight: bold;
+            font-weight: 500;
         }
     }
 
@@ -74,7 +74,7 @@
     margin-bottom: 1em;
 
     .header-cell {
-        font-weight: bold;
+        font-weight: 500;
     }
     .money-cell {
         text-align: right;
